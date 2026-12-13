@@ -1,0 +1,60 @@
+:root{
+  --deep:#0B1F3A;--ocean:#123A63;--wave:#1E6091;--crest:#3BA3C7;--foam:#7FD8E8;
+  --sun:#F4B740;--coral:#E8654A;--ok:#12B886;--paper:#F7F2E7;--mist:#E3D8C2;--ink2:#5B6B7C;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;background:#EDE3D1;overflow:hidden;font-family:'Sarabun',sans-serif;color:var(--ocean);}
+body{display:flex;align-items:center;justify-content:center;}
+#deck{position:relative;width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;background:var(--paper);overflow:hidden;box-shadow:0 1vh 4vh rgba(11,31,58,.18);}
+.slide{position:absolute;inset:0;display:none;padding:3.2vh 3vw 7vh;flex-direction:column;gap:1.4vh;}
+.slide.active{display:flex;}
+/* หัวหน้า */
+.topbar{display:flex;align-items:center;gap:1vw;}
+.badge{font-family:'Kanit';font-weight:600;font-size:2.1vh;background:var(--wave);color:#fff;padding:.5vh 1vw;border-radius:2vh;white-space:nowrap;}
+.badge.alt{background:var(--coral);}
+.topbar h2{font-family:'Prompt';font-weight:700;font-size:4.2vh;color:var(--deep);line-height:1.2;}
+.lead{font-size:2.55vh;line-height:1.5;color:var(--ocean);}
+.lead b{color:var(--wave);}
+/* คอลัมน์ */
+.cols{display:flex;gap:1.8vw;flex:1;min-height:0;}
+.col{display:flex;flex-direction:column;gap:1.2vh;min-height:0;flex:1;}
+.col.w45{flex:0 0 45%;} .col.w55{flex:0 0 55%;} .col.w40{flex:0 0 40%;} .col.w60{flex:0 0 58%;}
+.card{background:#fff;border:1px solid var(--mist);border-radius:1.1vh;padding:1.4vh 1.6vw;}
+.card h4{font-family:'Kanit';font-weight:600;font-size:2.45vh;color:var(--ocean);margin:0 0 .6vh;display:flex;align-items:center;gap:.6vw;}
+.card p,.card li{font-size:2.25vh;line-height:1.5;}
+.card ul{padding-left:1.4vw;}
+.card.key{border-left:.6vh solid var(--sun);}
+.card.warn{border-left:.6vh solid var(--coral);}
+.card.info{border-left:.6vh solid var(--crest);}
+.card.ok{border-left:.6vh solid var(--ok);}
+.pill{display:inline-block;font-family:'Kanit';font-weight:500;font-size:2.2vh;padding:.4vh 1vw;border-radius:2vh;background:#fff;border:1px solid var(--mist);}
+.pillrow{display:flex;flex-wrap:wrap;gap:.6vw;}
+.cap{font-size:1.9vh;color:var(--ink2);line-height:1.45;}
+.figbox{background:#fff;border:1px solid var(--mist);border-radius:1.1vh;padding:1.2vh 1vw;display:flex;flex-direction:column;gap:.8vh;flex:1;min-height:0;}
+.figbox svg.fig{width:100%;flex:1;min-height:0;display:block;}
+.linefig{flex:1;min-height:6vh;display:block;width:100%;opacity:.92;}
+.linefig svg{width:100%;height:100%;display:block;}
+.formula{background:var(--deep);color:#fff;border-radius:1.1vh;padding:1.4vh 1.6vw;display:flex;flex-direction:column;align-items:center;gap:.6vh;}
+.formula .flabel{font-family:'Kanit';font-size:2.1vh;color:var(--foam);align-self:flex-start;}
+.mjx{color:#123A63;font-size:2.4vh;line-height:1;}
+.mjx svg{max-width:100%;height:auto;vertical-align:middle;}
+.mjx mjx-container{margin:0 !important;}
+.formula .mjx{color:#fff;font-size:3.5vh;}
+.formula .mjx.small{font-size:2.2vh;opacity:.92;}
+.formula .mjx+.mjx{margin-top:.8vh;}
+.imjx{display:inline-block;font-size:2.25vh;vertical-align:middle;}
+.imjx mjx-container{margin:0 !important;}
+table.t{width:100%;border-collapse:collapse;font-size:2.2vh;}
+table.t th{font-family:'Kanit';font-weight:600;background:var(--ocean);color:#fff;padding:.7vh .8vw;text-align:left;}
+table.t td{padding:.6vh .8vw;border-bottom:1px solid var(--mist);}
+table.t tr.grp td{background:#FBF7EE;font-family:'Kanit';font-weight:600;color:var(--wave);}
+table.t td.num{text-align:right;font-family:'Prompt';font-weight:600;}
+/* nav */
+#nav{position:absolute;left:0;right:0;bottom:0;height:5.6vh;display:flex;align-items:center;justify-content:flex-end;gap:.8vw;padding:0 2vw;}
+#nav button,#fsBtn{font-family:'Kanit';font-size:2.1vh;border:1px solid var(--mist);background:#fff;color:var(--ocean);border-radius:1vh;padding:.5vh 1.2vw;cursor:pointer;}
+#pageTag{font-family:'Prompt';font-size:2vh;color:var(--ink2);min-width:5vw;text-align:center;}
+
+.row2{display:flex;gap:1.6vw;}
+.row2>.card{flex:1;}
+.exline{display:flex;flex-direction:column;gap:.6vh;align-items:flex-start;}
+.ans{background:#FFF5DC;border:1px solid var(--sun);border-radius:.9vh;padding:.6vh 1vw;font-family:'Kanit';font-weight:600;font-size:2.3vh;color:var(--deep);}

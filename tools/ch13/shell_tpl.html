@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__TITLE__</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Kanit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0B1F3A;--ocean:#123A63;--wave:#1E6091;--crest:#3BA3C7;--sun:#F4B740;--coral:#E8654A;--paper:#F7F2E7;--mist:#E3D8C2;--ink2:#5B6B7C;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;overflow:hidden;background:#EDE3D1;font-family:'Kanit',sans-serif;}
+#shell{width:100%;height:100%;display:flex;flex-direction:column;background:#EDE3D1;}
+#tabs{display:flex;gap:.4vw;padding:.8vh 1vw 0;overflow-x:auto;flex:0 0 auto;}
+#tabs button{font-family:'Kanit';font-size:1.95vh;font-weight:500;border:none;background:#E2D6BF;color:var(--ocean);padding:.8vh 1.2vw;border-radius:1vh 1vh 0 0;cursor:pointer;white-space:nowrap;}
+#home{flex:0 0 auto;align-self:center;font-size:2.3vh;line-height:1;text-decoration:none;color:#fff;background:var(--ocean);border-radius:1vh;padding:.55vh .8vw;margin-right:.3vw;}
+#tabs button.on{background:var(--paper);color:var(--deep);font-weight:600;box-shadow:inset 0 .4vh 0 var(--coral);}
+#stage{flex:1;min-height:0;position:relative;background:var(--paper);}
+#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#EDE3D1;}
+#stage iframe.on{display:block;}
+#bar{flex:0 0 auto;height:5.4vh;display:flex;align-items:center;gap:.8vw;padding:0 1.2vw;background:#E2D6BF;}
+#where{font-family:'Kanit';font-size:1.95vh;color:var(--ocean);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#where b{color:var(--coral);font-weight:600;}
+#dots{display:flex;gap:.35vw;align-items:center;}
+#dots i{width:.9vh;height:.9vh;border-radius:50%;background:#C9B99A;display:block;}
+#dots i.on{background:var(--coral);width:1.3vh;height:1.3vh;}
+#bar button{font-family:'Kanit';font-size:1.95vh;border:1px solid var(--mist);background:#fff;color:var(--ocean);border-radius:1vh;padding:.45vh 1.1vw;cursor:pointer;}
+#pg{font-family:'Prompt';font-size:1.95vh;color:var(--ink2);min-width:6vw;text-align:center;}
+</style></head>
+<body>
+<div id="shell">
+  <div id="tabs"><a id="home" href="../" title="กลับหน้ารวมบทเรียน">⌂</a></div>
+  <div id="stage"></div>
+  <div id="bar">
+    <div id="where"></div><div id="dots"></div>
+    <button onclick="step(-1)">◀ ก่อนหน้า</button><span id="pg"></span><button onclick="step(1)">ถัดไป ▶</button>
+    <button onclick="toggleShellFS()">⛶ เต็มจอ</button>
+  </div>
+</div>
+<script>
+const B64=__B64__;
+const COUNTS=__COUNTS__;
+const CHAPTER=__CHAPTER__;
+const PLABEL=__PLABEL__;
+const PARTS=CHAPTER.flatMap(t=>t.parts);
+const TOTAL=PARTS.reduce((a,p)=>a+COUNTS[p],0);
+let comp=0, sl=0;
+const frames={};
+function decode(b){ return new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))); }
+const stage=document.getElementById('stage');
+PARTS.forEach(p=>{
+  const f=document.createElement('iframe'); f.srcdoc=decode(B64[p]); f.dataset.p=p;
+  stage.appendChild(f); frames[p]=f;
+});
+const tabs=document.getElementById('tabs');
+CHAPTER.forEach((t,ti)=>{ const b=document.createElement('button'); b.textContent=t.name; b.onclick=()=>show(PARTS.indexOf(t.parts[0]),0); tabs.appendChild(b); });
+function topicOf(c){ const p=PARTS[c]; return CHAPTER.findIndex(t=>t.parts.includes(p)); }
+function globalIndex(){ let g=0; for(let i=0;i<comp;i++) g+=COUNTS[PARTS[i]]; return g+sl; }
+function paint(){
+  const ti=topicOf(comp);
+  [...tabs.querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('on',i===ti));
+  PARTS.forEach((p,i)=>frames[p].classList.toggle('on',i===comp));
+  document.getElementById('pg').textContent=(globalIndex()+1)+' / '+TOTAL;
+  document.getElementById('where').innerHTML='<b>'+CHAPTER[ti].name+'</b> · '+PLABEL[PARTS[comp]]+' ('+(sl+1)+'/'+COUNTS[PARTS[comp]]+')';
+  const dots=document.getElementById('dots'); dots.innerHTML='';
+  CHAPTER[ti].parts.forEach(p=>{ for(let i=0;i<COUNTS[p];i++){ const d=document.createElement('i'); if(p===PARTS[comp]&&i===sl) d.className='on'; dots.appendChild(d);} });
+}
+function send(p,msg){ try{ frames[p].contentWindow.postMessage(msg,'*'); }catch(e){} }
+function show(c,s){
+  if(c!==comp) send(PARTS[comp],{__chap:'hide'});
+  comp=Math.max(0,Math.min(PARTS.length-1,c));
+  sl=Math.max(0,Math.min(COUNTS[PARTS[comp]]-1,s));
+  send(PARTS[comp],{__chap:'set',i:sl});
+  paint();
+  setTimeout(()=>{ try{ frames[PARTS[comp]].contentWindow.focus(); }catch(e){} },30);
+}
+function step(d){
+  const n=COUNTS[PARTS[comp]];
+  if(sl+d>=0&&sl+d<n) show(comp,sl+d);
+  else if(d>0&&comp<PARTS.length-1) show(comp+1,0);
+  else if(d<0&&comp>0) show(comp-1,COUNTS[PARTS[comp-1]]-1);
+}
+window.addEventListener('message',ev=>{
+  const d=ev.data||{}; const src=PARTS.find(p=>frames[p].contentWindow===ev.source);
+  if(!src) return;
+  if(d.__chap==='moved'&&src===PARTS[comp]){ sl=d.cur; paint(); }
+  if(d.__chap==='overflow'&&src===PARTS[comp]){ step(d.dir); }
+  if(d.__chap==='ready'&&src===PARTS[comp]){ send(src,{__chap:'set',i:sl}); }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();step(1);}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();step(-1);}
+  if(e.key==='f') toggleShellFS();
+});
+function toggleShellFS(){
+  const el=document.getElementById('shell');
+  if(!document.fullscreenElement){ (el.requestFullscreen||el.webkitRequestFullscreen||el.msRequestFullscreen).call(el); }
+  else{ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }
+}
+show(0,0);
+</script>
+</body></html>

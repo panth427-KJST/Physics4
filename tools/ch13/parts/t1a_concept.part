@@ -1,0 +1,197 @@
+<TITLE>13.1.1 ประจุไฟฟ้าและกฎการอนุรักษ์ประจุไฟฟ้า</TITLE>
+<CSS>
+.row2{display:flex;gap:1.6vw;}
+.row2>.card{flex:1;}
+.exline{display:flex;flex-direction:column;gap:.6vh;align-items:flex-start;}
+.ans{background:#FFF5DC;border:1px solid var(--sun);border-radius:.9vh;padding:.6vh 1vw;font-family:'Kanit';font-weight:600;font-size:2.3vh;color:var(--deep);}
+.tribo{display:flex;gap:1vw;flex:1;min-height:0;}
+.tribo .bar{width:1.4vw;border-radius:1vh;background:linear-gradient(var(--coral),#E9E1D2 50%,var(--wave));}
+.tribo ol{list-style:none;display:flex;flex-direction:column;justify-content:space-between;flex:1;}
+.tribo li{font-family:'Kanit';font-weight:500;font-size:2.15vh;line-height:1.25;display:flex;justify-content:space-between;}
+.tribo li span{color:var(--ink2);font-weight:400;font-family:'Sarabun';}
+.tribo li.hl{color:var(--coral);} .tribo li.hl2{color:var(--wave);}
+.ends{display:flex;justify-content:space-between;font-family:'Kanit';font-size:2vh;font-weight:600;}
+.ends .p{color:var(--coral);} .ends .n{color:var(--wave);}
+table.t td.c{text-align:center;font-family:'Prompt';}
+</CSS>
+<SLIDES>
+<!-- 1 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">13.1.1</span><h2>ไฟฟ้าสถิตรอบตัวเรา</h2></div>
+  <div class="lead">หวีผมแล้วหวีดูดเศษกระดาษ ถูลูกโป่งกับผมแล้วลูกโป่งติดผนัง — สิ่งเหล่านี้เกิดจาก<b>ประจุไฟฟ้าที่สะสมอยู่บนวัตถุ</b></div>
+  <div class="cols">
+    <div class="col w45">
+      <div class="card info"><h4>🟠 อำพัน → electron → electricity</h4>
+        <p>ชาวกรีกโบราณพบว่า<b>อำพัน</b>ที่ถูกับขนสัตว์ดูดของเบา ๆ ได้ คำว่าอำพันในภาษากรีก (ēlektron) จึงเป็นที่มาของคำว่า <b>ไฟฟ้า</b> (electricity)</p></div>
+      <div class="card key"><h4>⚡ ไฟฟ้าสถิตคืออะไร</h4>
+        <p>ปรากฏการณ์ที่เกิดจาก<b>ประจุไฟฟ้าที่สะสมอยู่นิ่ง ๆ บนวัตถุ</b> ต่างจากไฟฟ้ากระแสที่ประจุเคลื่อนที่ต่อเนื่องไปตามตัวนำ</p></div>
+      <div class="card warn"><h4>👆 ประสบการณ์ในชีวิตประจำวัน</h4>
+        <p>ถอดเสื้อกันหนาวแล้วมีเสียงเปาะแปะ · จับลูกบิดประตูแล้วรู้สึกเหมือนไฟดูด · ฟ้าแลบฟ้าผ่า</p></div>
+      <div class="linefig"><!--FIG:lf_spark--></div>
+    </div>
+    <div class="col">
+      <div class="figbox"><!--FIG:static--></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">13.1.1</span><h2>ประจุไฟฟ้ามีสองชนิด</h2></div>
+  <div class="lead">ทดลองแขวนวัตถุที่ถูแล้วให้หมุนได้อิสระ แล้วนำวัตถุที่ถูแล้วอีกชิ้นเข้าใกล้ — บางคู่<b>ผลักกัน</b> บางคู่<b>ดูดกัน</b> แสดงว่าประจุไฟฟ้ามี<b>สองชนิด</b></div>
+  <div class="cols">
+    <div class="col w45">
+      <div class="card info"><h4>🧪 ผลการทดลอง</h4>
+        <ul><li>พีวีซีที่ถูผ้าขนสัตว์ กับพีวีซีที่ถูผ้าขนสัตว์ → <b>ผลักกัน</b></li>
+          <li>แก้วที่ถูผ้าไหม กับแก้วที่ถูผ้าไหม → <b>ผลักกัน</b></li>
+          <li>พีวีซีที่ถูผ้าขนสัตว์ กับแก้วที่ถูผ้าไหม → <b>ดูดกัน</b></li></ul></div>
+      <div class="card key"><h4>✍️ การตั้งชื่อ (เบนจามิน แฟรงคลิน)</h4>
+        <p>ประจุบนแท่งแก้วที่ถูผ้าไหม เรียก <b style="color:var(--coral)">ประจุบวก (+)</b> · ประจุบนแท่งพีวีซีหรือยางที่ถูผ้าขนสัตว์ เรียก <b style="color:var(--wave)">ประจุลบ (−)</b></p></div>
+      <div class="card ok"><h4>📏 สรุปเป็นกฎ</h4>
+        <p>ประจุ<b>ชนิดเดียวกันผลักกัน</b> · ประจุ<b>ต่างชนิดกันดูดกัน</b></p></div>
+      <div class="linefig"><!--FIG:lf_like--></div>
+    </div>
+    <div class="col">
+      <div class="figbox"><!--FIG:types--><div class="cap">ลูกพิธ (ลูกบอลเบา) ที่มีประจุ แขวนด้วยด้าย — ลูกศรแสดงทิศของแรงไฟฟ้า</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">13.1.1</span><h2>ประจุไฟฟ้ามาจากไหน</h2></div>
+  <div class="lead">ทุกวัตถุประกอบด้วยอะตอม ในอะตอมมี<b>โปรตอน</b> (ประจุบวก) <b>อิเล็กตรอน</b> (ประจุลบ) และ<b>นิวตรอน</b> (ไม่มีประจุ)</div>
+  <div class="cols">
+    <div class="col w45">
+      <div class="card" style="padding:1vh 1vw">
+        <table class="t">
+          <tr><th>อนุภาค</th><th style="text-align:center">ประจุ</th><th style="text-align:right">มวล (kg)</th></tr>
+          <tr><td>โปรตอน</td><td class="c" style="color:var(--coral)">+e</td><td class="num">1.67×10⁻²⁷</td></tr>
+          <tr><td>นิวตรอน</td><td class="c">0</td><td class="num">1.67×10⁻²⁷</td></tr>
+          <tr><td>อิเล็กตรอน</td><td class="c" style="color:var(--wave)">−e</td><td class="num">9.11×10⁻³¹</td></tr>
+        </table>
+      </div>
+      <div class="card key"><h4>⚖️ เป็นกลาง · บวก · ลบ</h4>
+        <p>จำนวนโปรตอน<b>เท่ากับ</b>อิเล็กตรอน → <b>เป็นกลาง</b> · อิเล็กตรอน<b>น้อยกว่า</b> → <b style="color:var(--coral)">ประจุบวก</b> · อิเล็กตรอน<b>มากกว่า</b> → <b style="color:var(--wave)">ประจุลบ</b></p></div>
+      <div class="card warn"><h4>⚠️ สิ่งที่ย้ายได้คืออิเล็กตรอน</h4>
+        <p>โปรตอนยึดแน่นอยู่ในนิวเคลียส วัตถุที่มีประจุบวกจึง<b>เสียอิเล็กตรอนไป</b> ไม่ใช่ได้รับโปรตอนเพิ่ม</p></div>
+      <div class="linefig"><!--FIG:lf_e--></div>
+    </div>
+    <div class="col">
+      <div class="figbox"><!--FIG:atoms--><div class="cap">แบบจำลองอะตอมอย่างง่าย — ขนาดและวงโคจรไม่ใช่สเกลจริง</div></div>
+      <div class="card info"><h4>🔎 ขนาดประจุเท่ากันพอดี</h4>
+        <p>ประจุของโปรตอนกับอิเล็กตรอนมี<b>ขนาดเท่ากัน</b> คือ e แต่เครื่องหมายตรงข้าม อะตอมที่เสียหรือได้อิเล็กตรอนเรียกว่า <b>ไอออน</b></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">13.1.1</span><h2>การทำให้วัตถุมีประจุโดยการขัดสี</h2></div>
+  <div class="lead">เมื่อถูวัตถุสองชนิดเข้าด้วยกัน <b>อิเล็กตรอนย้าย</b>จากวัตถุที่ยึดอิเล็กตรอนไว้ไม่แน่น ไปยังวัตถุที่ยึดอิเล็กตรอนได้แน่นกว่า</div>
+  <div class="cols">
+    <div class="col w60">
+      <div class="figbox"><!--FIG:rub--></div>
+      <div class="row2">
+        <div class="card ok"><h4>ได้ประจุ “ตรงข้าม” และ “เท่ากัน”</h4>
+          <p>วัตถุที่รับอิเล็กตรอนมีประจุลบ อีกชิ้นมีประจุบวก <b>ขนาดเท่ากันเสมอ</b></p></div>
+        <div class="card info"><h4>ตัวอย่างที่ใช้บ่อย</h4>
+          <p>แก้ว + ผ้าไหม → แก้ว<b style="color:var(--coral)">บวก</b> · พีวีซี + ผ้าขนสัตว์ → พีวีซี<b style="color:var(--wave)">ลบ</b></p></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="flex:1;display:flex;flex-direction:column;gap:.8vh;">
+        <h4>📋 อนุกรมไทรโบอิเล็กทริก (โดยประมาณ)</h4>
+        <div class="ends"><span class="p">+ เสียอิเล็กตรอนง่าย</span></div>
+        <div class="tribo"><div class="bar"></div><ol>
+          <li>ขนกระต่าย</li><li class="hl">แก้ว</li><li>ผมคน</li><li>ไนลอน</li><li class="hl">ผ้าขนสัตว์</li><li class="hl2">ผ้าไหม</li><li>กระดาษ</li><li>ฝ้าย</li><li>ยางแข็ง</li><li>พอลิเอสเตอร์</li><li class="hl2">พีวีซี</li><li>เทฟลอน</li></ol></div>
+        <div class="ends"><span class="n">− รับอิเล็กตรอนง่าย</span></div>
+        <div class="cap">ถูสองชนิดกัน ชนิดที่อยู่<b>สูงกว่า</b>จะมีประจุบวก — ลำดับอาจต่างกันตามความชื้นและสภาพผิว</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">13.1.1</span><h2>ตัวนำไฟฟ้าและฉนวนไฟฟ้า</h2></div>
+  <div class="lead">วัตถุแต่ละชนิดยอมให้ประจุเคลื่อนที่ผ่านได้ไม่เท่ากัน ทำให้ประจุที่ได้รับ<b>กระจายตัวต่างกัน</b></div>
+  <div class="cols">
+    <div class="col w45">
+      <div class="card info"><h4>🔩 ตัวนำไฟฟ้า</h4>
+        <p>เช่น โลหะ มี<b>อิเล็กตรอนอิสระ</b>เคลื่อนที่ได้ทั่วเนื้อวัตถุ ประจุที่ได้รับจึง<b>กระจายไปทั่วผิวนอก</b>ของตัวนำ</p></div>
+      <div class="card warn"><h4>🧴 ฉนวนไฟฟ้า</h4>
+        <p>เช่น พลาสติก แก้ว ยาง อิเล็กตรอนเคลื่อนที่ได้ยาก ประจุจึง<b>อยู่เฉพาะบริเวณที่ถู</b> ไม่กระจาย</p></div>
+      <div class="card key"><h4>🌍 การต่อลงดิน</h4>
+        <p>โลกเปรียบเหมือน<b>แหล่งใหญ่ที่รับหรือให้อิเล็กตรอน</b>ได้ไม่จำกัด ตัวนำที่ต่อลงดิน (รวมถึงจับด้วยมือ) จะถ่ายเทประจุจนเป็นกลาง</p></div>
+      <div class="card ok"><h4>❓ ทำไมถือแท่งโลหะถูผ้าแล้วไม่มีประจุ</h4>
+        <p>ประจุไหลผ่านมือและตัวเราลงดินทันที ต้อง<b>จับด้วยด้ามฉนวน</b>จึงทำให้โลหะมีประจุได้</p></div>
+      <div class="linefig"><!--FIG:lf_ground--></div>
+    </div>
+    <div class="col">
+      <div class="figbox"><!--FIG:cond--></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">13.1.1</span><h2>ปริมาณประจุไฟฟ้า</h2></div>
+  <div class="lead">ประจุไฟฟ้ามีหน่วยเป็น<b>คูลอมบ์ (C)</b> และวัตถุทุกชิ้นมีประจุเป็น<b>จำนวนเต็มเท่าของประจุอิเล็กตรอน</b>เสมอ</div>
+  <div class="cols">
+    <div class="col w45">
+      <div class="formula"><span class="flabel">ประจุของวัตถุ</span>
+        <div class="mjx"><!--EQ:q_ne--></div>
+        <div class="mjx small"><!--EQ:e_val--></div>
+        <div class="cap" style="color:#D4E4EE">n คือจำนวนอิเล็กตรอนที่ขาดหรือเกิน (จำนวนเต็ม) · e คือประจุมูลฐาน</div>
+      </div>
+      <div class="card key"><h4>🔢 ขนาดของ 1 คูลอมบ์</h4>
+        <div class="mjx" style="margin:.4vh 0"><!--EQ:one_C--></div>
+        <p>1 C จึงเป็นประจุที่มาก ไฟฟ้าสถิตทั่วไปใช้หน่วยย่อย</p>
+        <div class="mjx" style="margin-top:.6vh"><!--EQ:prefix--></div></div>
+      <div class="card ok"><h4>✏️ ลองคิด</h4>
+        <p>ลูกโป่งที่ถูกับผมมีประจุ −3.2 nC ลูกโป่งได้รับอิเล็กตรอนเพิ่มกี่ตัว</p>
+        <div class="exline">
+          <div class="mjx"><!--EQ:ex_n--></div>
+          <span class="ans">n = 2.0 × 10¹⁰ ตัว</span>
+        </div>
+      </div>
+      <div class="linefig"><!--FIG:lf_balloon--></div>
+    </div>
+    <div class="col">
+      <div class="figbox" style="flex:0 0 auto"><!--FIG:quant--></div>
+      <div class="card info"><h4>🔬 ประจุมีค่าเป็นขั้น (ควอนไทซ์)</h4>
+        <p>ประจุเพิ่มหรือลดได้ทีละ e เท่านั้น เพราะอิเล็กตรอนแบ่งครึ่งไม่ได้ ยืนยันได้จากการทดลองหยดน้ำมันของ<b>มิลลิแกน</b></p></div>
+      <div class="card warn"><h4>⚠️ เครื่องหมายบอกชนิด ไม่ใช่จำนวน</h4>
+        <p>q = −3.2 nC หมายถึงมีอิเล็กตรอน<b>เกิน</b> · q = +3.2 nC หมายถึงอิเล็กตรอน<b>ขาด</b> จำนวน n เป็นบวกเสมอ</p></div>
+      <div class="linefig"><!--FIG:lf_e--></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">13.1.1</span><h2>กฎการอนุรักษ์ประจุไฟฟ้า</h2></div>
+  <div class="lead">ในระบบโดดเดี่ยว <b>ประจุไฟฟ้ารวมมีค่าคงตัวเสมอ</b> ประจุไม่ถูกสร้างขึ้นใหม่และไม่ถูกทำลาย เพียงแต่<b>ย้ายจากวัตถุหนึ่งไปอีกวัตถุหนึ่ง</b></div>
+  <div class="cols">
+    <div class="col w45">
+      <div class="formula"><span class="flabel">กฎการอนุรักษ์ประจุไฟฟ้า</span>
+        <div class="mjx"><!--EQ:conserve--></div></div>
+      <div class="card info"><h4>① การขัดสี</h4>
+        <p>ก่อนถูเป็นกลางทั้งคู่ หลังถูได้ <span class="imjx"><!--IEQ:rub0--></span> ประจุรวมยังเป็นศูนย์</p></div>
+      <div class="card key"><h4>② ทรงกลมตัวนำเหมือนกันแตะกัน</h4>
+        <p>ประจุรวมแบ่ง<b>เท่ากัน</b>ทั้งสองลูก</p>
+        <div class="mjx" style="margin-top:.6vh"><!--EQ:share--></div></div>
+      <div class="card warn"><h4>⚠️ ใช้ได้เมื่อทรงกลมเหมือนกัน</h4>
+        <p>ถ้าขนาดต่างกัน ลูกใหญ่ได้ประจุมากกว่า แต่<b>ประจุรวมยังเท่าเดิม</b></p></div>
+      <div class="linefig"><!--FIG:lf_rub--></div>
+    </div>
+    <div class="col">
+      <div class="figbox"><!--FIG:conserve--></div>
+      <div class="card ok"><h4>✏️ ตามรูป</h4>
+        <div class="mjx"><!--EQ:share_ex--></div>
+        <p>อิเล็กตรอน<b>ย้ายจาก B ไป A</b> จน A และ B มีประจุเท่ากัน</p></div>
+    </div>
+  </div>
+</section>
+</SLIDES>

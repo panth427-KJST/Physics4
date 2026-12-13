@@ -1,0 +1,15 @@
+{
+  "q_ne": "q = ne",
+  "e_val": "e = 1.60\\times10^{-19}\\ \\mathrm{C}",
+  "one_C": "1\\ \\mathrm{C} \\approx 6.25\\times10^{18}\\,e",
+  "prefix": "1\\ \\mu\\mathrm{C}=10^{-6}\\ \\mathrm{C}\\qquad 1\\ \\mathrm{nC}=10^{-9}\\ \\mathrm{C}",
+  "ex_n": "n=\\dfrac{|q|}{e}=\\dfrac{3.2\\times10^{-9}\\ \\mathrm{C}}{1.6\\times10^{-19}\\ \\mathrm{C}}",
+  "ex_n2": "n=2.0\\times10^{10}\\ \\text{electrons}",
+  "conserve": "\\sum q_{\\,\\text{before}} = \\sum q_{\\,\\text{after}}",
+  "rub0": "(+q) + (-q) = 0",
+  "share": "q_A' = q_B' = \\dfrac{q_A+q_B}{2}",
+  "share_ex": "\\dfrac{(+6\\ \\mathrm{nC})+(-2\\ \\mathrm{nC})}{2} = +2\\ \\mathrm{nC}",
+  "share3": "q' = \\dfrac{q_A+q_B+q_C}{3}",
+  "lambda_e": "e",
+  "induce0": "q_{\\text{near}} + q_{\\text{far}} = 0"
+}

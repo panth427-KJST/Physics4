@@ -1,0 +1,130 @@
+<TITLE>โจทย์แนวคิด 13.1.1–13.1.2</TITLE>
+<CSS>
+.qfig svg{width:100%;}
+</CSS>
+<SLIDES>
+<!-- ปก -->
+<section class="slide">
+  <div class="topbar"><span class="badge alt">โจทย์แนวคิด</span><h2>ประจุไฟฟ้าและการเหนี่ยวนำไฟฟ้าสถิต</h2></div>
+  <div class="lead">โจทย์ชุดนี้<b>ไม่ต้องคำนวณ</b> — ฝึกอธิบายด้วยการ<b>ย้ายของอิเล็กตรอน</b> คลิก <b>ดูเฉลย</b> หลังให้นักเรียนตอบก่อน</div>
+  <div class="cols">
+    <div class="col w55">
+      <div class="plist" style="flex:1">
+        <div class="pitem"><span class="no">1</span><span class="lv easy">ง่าย</span><span>ถูแท่งแก้วกับผ้าไหม</span></div>
+        <div class="pitem"><span class="no">2</span><span class="lv easy">ง่าย</span><span>หวีดูดเศษกระดาษที่เป็นกลาง</span></div>
+        <div class="pitem"><span class="no">3</span><span class="lv medium">ปานกลาง</span><span>แผ่นโลหะหุบลง บอกชนิดประจุได้ไหม</span></div>
+        <div class="pitem"><span class="no">4</span><span class="lv medium">ปานกลาง</span><span>ทำไมต้องตัดสายดินก่อน</span></div>
+        <div class="pitem"><span class="no">5</span><span class="lv hard">ยาก</span><span>ทรงกลมคู่กับแท่งประจุลบ</span></div>
+        <div class="pitem"><span class="no">6</span><span class="lv hard">ยาก</span><span>อิเล็กโทรสโคปสี่ขั้นตอน</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card key"><h4>🧭 ขั้นตอนตอบโจทย์เชิงแนวคิด</h4>
+        <ul><li><b>ระบุ</b>ว่าวัตถุใดมีประจุอะไรอยู่ก่อน</li><li><b>บอกทิศ</b>ที่อิเล็กตรอนเคลื่อนที่ และเหตุผล (ผลักหรือดูด)</li><li><b>สรุป</b>ประจุสุทธิของแต่ละวัตถุ และตรวจว่าประจุรวมคงเดิม</li></ul></div>
+      <div class="card warn"><h4>⚠️ เลี่ยงคำตอบแบบนี้</h4>
+        <p>“ประจุบวกย้ายไปที่…” — ในของแข็ง<b>มีแต่อิเล็กตรอนที่ย้าย</b> วัตถุมีประจุบวกเพราะ<b>เสียอิเล็กตรอน</b></p></div>
+      <div class="linefig"><!--FIG:lf_rod_sphere--></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">ข้อ 1</span><span class="lv easy">ง่าย</span><button class="solbtn" onclick="toggleSol(this)">🔍 ดูเฉลย</button></div>
+  <div class="qwrap">
+    <div class="question">ถูแท่งแก้วกับผ้าไหม แล้วพบว่าแท่งแก้วมีประจุบวก ในระหว่างการถูอนุภาคใดย้ายจากวัตถุใดไปวัตถุใด และผ้าไหมมีประจุชนิดใด ขนาดเท่าใดเทียบกับแท่งแก้ว</div>
+    <div class="qfig"><!--FIG:q_glass--></div>
+    <div class="solution hidden">
+      <div class="step"><div class="step-label">ขั้นที่ 0 · สิ่งที่รู้</div><div class="step-body">ก่อนถูทั้งสองเป็นกลาง หลังถูแท่งแก้วมีประจุบวก</div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 1 · หลักการ</div><div class="step-body">ในของแข็ง<b>มีแต่อิเล็กตรอนที่ย้ายได้</b> วัตถุที่มีประจุบวกคือวัตถุที่<b>เสียอิเล็กตรอน</b></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 2 · เชื่อมโยง</div><div class="step-body">อิเล็กตรอนย้าย<b>จากแท่งแก้วไปที่ผ้าไหม</b> ตามกฎการอนุรักษ์ประจุ ผ้าไหมได้ประจุลบเท่ากับที่แก้วเสียไป</div></div>
+      <div class="step"><div class="step-label">สรุป</div><div class="step-body"><span class="ans">อิเล็กตรอนย้ายจากแก้วไปผ้าไหม · ผ้าไหมมีประจุลบ ขนาดเท่ากับประจุบวกของแก้ว</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">ข้อ 2</span><span class="lv easy">ง่าย</span><button class="solbtn" onclick="toggleSol(this)">🔍 ดูเฉลย</button></div>
+  <div class="qwrap">
+    <div class="question">หวีพลาสติกที่หวีผมแล้วมีประจุลบ ดูดเศษกระดาษเล็ก ๆ ได้ ทั้งที่เศษกระดาษไม่มีประจุ เพราะเหตุใด</div>
+    <div class="qfig"><!--FIG:polar--></div>
+    <div class="solution hidden">
+      <div class="step"><div class="step-label">ขั้นที่ 0 · สิ่งที่รู้</div><div class="step-body">หวีมีประจุลบ เศษกระดาษเป็นฉนวนและเป็นกลาง</div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 1 · หลักการ</div><div class="step-body">ประจุของหวี<b>เหนี่ยวนำ</b>ให้โมเลกุลในกระดาษ<b>โพลาไรส์</b> — ประจุในโมเลกุลเยื้องกันเล็กน้อย</div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 2 · เชื่อมโยง</div><div class="step-body">ผิวกระดาษด้านใกล้หวีมีประจุบวก ด้านไกลมีประจุลบ ประจุบวกอยู่<b>ใกล้กว่า</b> แรงดูดจึงมากกว่าแรงผลัก</div></div>
+      <div class="step"><div class="step-label">สรุป</div><div class="step-body"><span class="ans">เกิดการเหนี่ยวนำ (โพลาไรเซชัน) ด้านใกล้มีประจุตรงข้าม แรงดูดมากกว่าแรงผลัก</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">ข้อ 3</span><span class="lv medium">ปานกลาง</span><button class="solbtn" onclick="toggleSol(this)">🔍 ดูเฉลย</button></div>
+  <div class="qwrap">
+    <div class="question">อิเล็กโทรสโคปมีประจุลบ แผ่นโลหะกางอยู่ เมื่อนำวัตถุ X เข้าใกล้จานโลหะ (ไม่แตะ) แผ่นโลหะหุบลง นักเรียนคนหนึ่งสรุปว่า “X มีประจุบวกแน่นอน” ข้อสรุปนี้ถูกต้องหรือไม่</div>
+    <div class="qfig"><!--FIG:q_x--></div>
+    <div class="solution hidden">
+      <div class="step"><div class="step-label">ขั้นที่ 0 · สิ่งที่รู้</div><div class="step-body">อิเล็กโทรสโคปมีประจุลบ แผ่นโลหะหุบลงแปลว่าอิเล็กตรอนบนแผ่นโลหะ<b>ลดลง</b> (ถูกดึงขึ้นไปที่จาน)</div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 1 · กรณีที่เป็นไปได้</div><div class="step-body">ถ้า X มี<b>ประจุบวก</b> จะดูดอิเล็กตรอนขึ้นไปที่จาน · ถ้า X เป็น<b>ตัวนำที่เป็นกลาง</b> X จะถูกเหนี่ยวนำ ด้านใกล้มีประจุบวก ก็ดูดอิเล็กตรอนขึ้นไปได้เช่นกัน</div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 2 · เชื่อมโยง</div><div class="step-body">ทั้งสองกรณีทำให้แผ่นโลหะหุบลงได้ ผลที่เห็นจึง<b>แยกสองกรณีไม่ออก</b></div></div>
+      <div class="step"><div class="step-label">สรุป</div><div class="step-body"><span class="ans">ไม่ถูกต้อง — X อาจมีประจุบวก หรือเป็นกลางก็ได้</span>
+        <div class="note">จะบอกชนิดประจุได้แน่นอน ต้องเห็นแผ่นโลหะ<b>กางมากขึ้น</b> (ประจุชนิดเดียวกัน)</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">ข้อ 4</span><span class="lv medium">ปานกลาง</span><button class="solbtn" onclick="toggleSol(this)">🔍 ดูเฉลย</button></div>
+  <div class="qwrap">
+    <div class="question">ในการทำให้ทรงกลมโลหะมีประจุโดยการเหนี่ยวนำด้วยแท่งประจุลบ ถ้านักเรียน<b>นำแท่งออกก่อน</b>แล้วจึงตัดสายดิน ทรงกลมจะมีประจุหรือไม่ เพราะเหตุใด</div>
+    <div class="qfig"><!--FIG:ground4--></div>
+    <div class="solution hidden">
+      <div class="step"><div class="step-label">ขั้นที่ 0 · สถานการณ์</div><div class="step-body">ขณะต่อสายดิน อิเล็กตรอนบางส่วนถูกแท่งผลักลงดิน ทรงกลมเหลือประจุบวกซึ่งถูกแท่งดึงไว้ด้านใกล้</div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 1 · หลักการ</div><div class="step-body">ตัวนำที่ต่อดินอยู่ อิเล็กตรอนไหลขึ้นลงระหว่างทรงกลมกับโลกได้อิสระ ตามแรงที่กระทำ</div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 2 · เชื่อมโยง</div><div class="step-body">เมื่อนำแท่งออกก่อน ไม่มีแรงผลักแล้ว ประจุบวกบนทรงกลม<b>ดึงอิเล็กตรอนกลับขึ้นมาจากดิน</b>จนเป็นกลาง</div></div>
+      <div class="step"><div class="step-label">สรุป</div><div class="step-body"><span class="ans">ไม่มีประจุ (เป็นกลาง) — ต้องตัดสายดินก่อน อิเล็กตรอนจึงกลับขึ้นมาไม่ได้</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">ข้อ 5</span><span class="lv hard">ยาก</span><button class="solbtn" onclick="toggleSol(this)">🔍 ดูเฉลย</button></div>
+  <div class="qwrap">
+    <div class="question">ทรงกลมโลหะ A และ B เหมือนกัน วางแตะกันบนขาฉนวน นำแท่งประจุลบเข้าใกล้ A แล้ว<b>แยก B ออก</b>ขณะแท่งยังอยู่ จากนั้นนำแท่งออก A และ B มีประจุชนิดใด และขนาดเปรียบเทียบกันอย่างไร</div>
+    <div class="qfig"><!--FIG:twosph--></div>
+    <div class="solution hidden">
+      <div class="step"><div class="step-label">ขั้นที่ 0 · สิ่งที่รู้</div><div class="step-body">เริ่มต้น A และ B เป็นกลาง ประจุรวม = 0 และไม่ได้แตะแท่ง</div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 1 · หลักการ</div><div class="step-body">แท่งลบ<b>ผลักอิเล็กตรอน</b>จาก A (ด้านใกล้) ไปอยู่ที่ B (ด้านไกล)</div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 2 · เชื่อมโยง</div><div class="step-body">แยก B ออกขณะแท่งยังอยู่ อิเล็กตรอนที่ย้ายไป B กลับมา A ไม่ได้ A จึงขาดอิเล็กตรอน B เกินอิเล็กตรอน<b>จำนวนเท่ากัน</b></div></div>
+      <div class="step"><div class="step-label">สรุป</div><div class="step-body"><span class="ans">A มีประจุบวก · B มีประจุลบ · ขนาดเท่ากัน (ประจุรวมยังเป็นศูนย์)</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">ข้อ 6</span><span class="lv hard">ยาก</span><button class="solbtn" onclick="toggleSol(this)">🔍 ดูเฉลย</button></div>
+  <div class="qwrap">
+    <div class="question">อิเล็กโทรสโคปเป็นกลาง ① นำแท่งประจุบวกเข้าใกล้จาน ② ใช้นิ้วแตะจาน ③ ยกนิ้วออก ④ นำแท่งออก แผ่นโลหะเป็นอย่างไรในแต่ละขั้น และสุดท้ายอิเล็กโทรสโคปมีประจุชนิดใด</div>
+    <div class="qfig"><!--FIG:q_escope4--></div>
+    <div class="solution hidden">
+      <div class="step"><div class="step-label">ขั้นที่ ①</div><div class="step-body">แท่งบวกดูดอิเล็กตรอนขึ้นไปที่จาน แผ่นโลหะขาดอิเล็กตรอน มีประจุบวก → <b>กาง</b></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ ②</div><div class="step-body">นิ้วต่อลงดิน อิเล็กตรอนจากดิน<b>ไหลขึ้นมา</b>แทนที่ แผ่นโลหะเป็นกลาง → <b>หุบ</b></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ ③</div><div class="step-body">ยกนิ้วออกขณะแท่งยังอยู่ อิเล็กตรอนที่ได้มาออกไปไม่ได้ ยังถูกดึงไว้ที่จาน → <b>ยังหุบ</b></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ ④</div><div class="step-body">นำแท่งออก อิเล็กตรอนส่วนเกินกระจายทั่ว แผ่นโลหะมีประจุลบ → <b>กาง</b></div></div>
+      <div class="step"><div class="step-label">สรุป</div><div class="step-body"><span class="ans">กาง → หุบ → หุบ → กาง · สุดท้ายมีประจุลบ (ตรงข้ามกับแท่ง)</span></div></div>
+    </div>
+  </div>
+</section>
+</SLIDES>
+<SCRIPT>
+function toggleSol(btn){
+  const sl=btn.closest('.slide'); const el=sl.querySelector('.solution');
+  const hidden=el.classList.toggle('hidden');
+  btn.innerHTML = hidden ? '🔍 ดูเฉลย' : '✖ ซ่อนเฉลย';
+  sl.querySelector('.qwrap').classList.toggle('solved', !hidden);
+}
+</SCRIPT>
