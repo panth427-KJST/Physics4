@@ -98,7 +98,7 @@ body{font-family:'Sarabun';color:#123A63;font-size:11.5pt;line-height:1.55;}
 .qt{font-size:11.5pt;}
 .fig{width:86mm;background:#FBF7EE;border:1px solid #E3D8C2;border-radius:3mm;padding:2mm;}
 .fig svg{width:100%%;height:auto;display:block;}
-.lines{flex:1;min-height:30mm;border:1px solid #C9D7E3;border-radius:3mm;padding:0 4mm;background:#F3F7FA;overflow:hidden;}.lines i{display:block;height:8.45mm;border-bottom:.7pt solid rgba(91,124,156,.5);}
+.lines{flex:1;min-height:30mm;border:1px solid #C9D7E3;border-radius:3mm;padding:0 4mm;overflow:hidden;}.lines i{display:block;height:8.45mm;border-bottom:.7pt solid rgba(91,124,156,.5);}
 .foot{position:absolute;bottom:7mm;left:0;right:0;text-align:center;font-family:'Kanit';font-size:9pt;color:#5B6B7C;}
 </style></head><body>%s</body></html>''' % (FONTS, body)
 open(os.path.join(HERE, 'ws13.html'), 'w', encoding='utf8').write(HTML)
