@@ -1,0 +1,134 @@
+<TITLE>โจทย์คำนวณ 13.2 กฎของคูลอมบ์</TITLE>
+<CSS>
+.qfig svg{width:100%;}
+</CSS>
+<SLIDES>
+<!-- ปก -->
+<section class="slide">
+  <div class="topbar"><span class="badge alt">ตัวอย่างโจทย์</span><h2>กฎของคูลอมบ์</h2></div>
+  <div class="lead">ฝึกคำนวณแรงไฟฟ้าระหว่างประจุคู่ และแรงลัพธ์จากหลายประจุ คลิก <b>ดูเฉลย</b> หลังให้นักเรียนลองทำก่อน</div>
+  <div class="cols">
+    <div class="col w55">
+      <div class="plist" style="flex:1">
+        <div class="pitem"><span class="no">1</span><span class="lv easy">ง่าย</span><span>แรงระหว่างประจุคู่</span></div>
+        <div class="pitem"><span class="no">2</span><span class="lv easy">ง่าย</span><span>หาประจุจากแรงผลัก</span></div>
+        <div class="pitem"><span class="no">3</span><span class="lv medium">ปานกลาง</span><span>เปลี่ยนประจุและระยะห่าง</span></div>
+        <div class="pitem"><span class="no">4</span><span class="lv medium">ปานกลาง</span><span>แรงลัพธ์ในแนวเส้นตรง</span></div>
+        <div class="pitem"><span class="no">5</span><span class="lv hard">ยาก</span><span>แรงลัพธ์ที่ตั้งฉากกัน</span></div>
+        <div class="pitem"><span class="no">6</span><span class="lv hard">ยาก</span><span>ตำแหน่งที่แรงลัพธ์เป็นศูนย์</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="formula"><span class="flabel">สมการที่ใช้</span><div class="mjx"><!--EQ:coul--></div><div class="mjx small"><!--EQ:kval--></div></div>
+      <div class="card key"><h4>🧭 ขั้นตอน</h4>
+        <ul><li>แปลงหน่วย: 1 μC = 10⁻⁶ C · 1 cm = 10⁻² m</li><li>หาขนาดแรงทีละคู่ด้วยขนาดของประจุ</li><li>ระบุทิศจากชนิดประจุ แล้วรวมแบบเวกเตอร์</li></ul></div>
+      <div class="card warn"><h4>⚠️ ข้อผิดพลาดที่พบบ่อย</h4>
+        <ul><li>ลืมยกกำลังสองของ r</li><li>บวกขนาดแรงที่ไม่อยู่ในแนวเดียวกัน</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">โจทย์ 1</span><span class="lv easy">ง่าย</span><button class="solbtn" onclick="toggleSol(this)">🔍 ดูเฉลย</button></div>
+  <div class="qwrap">
+    <div class="question">จุดประจุ +4.0 μC และ −3.0 μC วางห่างกัน 0.30 m แรงไฟฟ้าระหว่างประจุทั้งสองมีขนาดเท่าใด และเป็นแรงดูดหรือแรงผลัก</div>
+    <div class="qfig"><!--FIG:p1--></div>
+    <div class="solution hidden">
+      <div class="step"><div class="step-label">ขั้นที่ 0 · ค่าที่กำหนด</div><div class="step-body"><div class="given"><span>q₁ = 4.0 × 10⁻⁶ C</span><span>q₂ = 3.0 × 10⁻⁶ C (ใช้ขนาด)</span><span>r = 0.30 m</span><span>หา F</span></div></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 1 · สมการ</div><div class="step-body"><div class="mjx"><!--EQ:p1a--></div></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 2 · แทนค่า</div><div class="step-body"><div class="mjx"><!--EQ:p1b--></div><div class="mjx"><!--EQ:p1c--></div>
+        <span class="ans">F = 1.2 N เป็นแรงดูด (ประจุต่างชนิด)</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">โจทย์ 2</span><span class="lv easy">ง่าย</span><button class="solbtn" onclick="toggleSol(this)">🔍 ดูเฉลย</button></div>
+  <div class="qwrap">
+    <div class="question">จุดประจุสองจุดมีประจุเท่ากัน วางห่างกัน 0.10 m ผลักกันด้วยแรง 0.90 N ประจุแต่ละจุดมีขนาดเท่าใด</div>
+    <div class="qfig"><!--FIG:p2--></div>
+    <div class="solution hidden">
+      <div class="step"><div class="step-label">ขั้นที่ 0 · ค่าที่กำหนด</div><div class="step-body"><div class="given"><span>q₁ = q₂ = q</span><span>r = 0.10 m</span><span>F = 0.90 N</span><span>หา q</span></div></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 1 · จัดรูปสมการ</div><div class="step-body"><div class="mjx"><!--EQ:p2a--></div></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 2 · แทนค่า</div><div class="step-body"><div class="mjx"><!--EQ:p2b--></div><div class="mjx"><!--EQ:p2c--></div>
+        <span class="ans">ประจุแต่ละจุดมีขนาด 1.0 μC</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">โจทย์ 3</span><span class="lv medium">ปานกลาง</span><button class="solbtn" onclick="toggleSol(this)">🔍 ดูเฉลย</button></div>
+  <div class="qwrap">
+    <div class="question">จุดประจุสองจุดออกแรงกระทำต่อกัน 18 N ถ้าเพิ่มประจุของจุดหนึ่งเป็น 2 เท่า และแยกให้ห่างกันเป็น 3 เท่าของเดิม แรงใหม่มีขนาดเท่าใด</div>
+    <div class="qfig"><!--FIG:p3--></div>
+    <div class="solution hidden">
+      <div class="step"><div class="step-label">ขั้นที่ 0 · ค่าที่กำหนด</div><div class="step-body"><div class="given"><span>F = 18 N</span><span>q₁′ = 2q₁</span><span>r′ = 3r</span><span>หา F′</span></div></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 1 · เขียนอัตราส่วน</div><div class="step-body"><div class="mjx"><!--EQ:p3a--></div>
+        <div class="note">k และ q₂ เท่าเดิมจึงตัดกันได้ ไม่ต้องรู้ค่าประจุจริง</div></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 2 · หาแรงใหม่</div><div class="step-body"><div class="mjx"><!--EQ:p3b--></div>
+        <span class="ans">แรงใหม่มีขนาด 4.0 N</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">โจทย์ 4</span><span class="lv medium">ปานกลาง</span><button class="solbtn" onclick="toggleSol(this)">🔍 ดูเฉลย</button></div>
+  <div class="qwrap">
+    <div class="question">จุดประจุ A = +2.0 μC, B = +1.0 μC และ C = −4.0 μC วางเรียงบนเส้นตรง โดย B อยู่ตรงกลาง ห่างจาก A และ C ข้างละ 0.30 m จงหาแรงลัพธ์ที่กระทำต่อประจุ B</div>
+    <div class="qfig"><!--FIG:p4--></div>
+    <div class="solution hidden">
+      <div class="step"><div class="step-label">ขั้นที่ 0 · ค่าที่กำหนด</div><div class="step-body"><div class="given"><span>q<sub>A</sub> = 2.0 μC</span><span>q<sub>B</sub> = 1.0 μC</span><span>q<sub>C</sub> = 4.0 μC (ขนาด)</span><span>r = 0.30 m</span></div></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 1 · แรงจาก A</div><div class="step-body"><div class="mjx"><!--EQ:p4a--></div><div class="note">A กับ B ประจุชนิดเดียวกัน → ผลัก B ไปทางขวา (ทาง C)</div></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 2 · แรงจาก C</div><div class="step-body"><div class="mjx"><!--EQ:p4b--></div><div class="note">C กับ B ต่างชนิด → ดูด B ไปทางขวา (ทาง C)</div></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 3 · รวมแรง</div><div class="step-body"><div class="mjx"><!--EQ:p4c--></div>
+        <span class="ans">แรงลัพธ์ 0.60 N ทิศจาก B ไปทาง C</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">โจทย์ 5</span><span class="lv hard">ยาก</span><button class="solbtn" onclick="toggleSol(this)">🔍 ดูเฉลย</button></div>
+  <div class="qwrap">
+    <div class="question">ประจุ q₀ = +1.0 μC อยู่ที่จุด O มีประจุ A = +3.0 μC อยู่เหนือ O และ B = +4.0 μC อยู่ทางซ้ายของ O ห่างจาก O ข้างละ 0.30 m จงหาขนาดและทิศของแรงลัพธ์ที่กระทำต่อ q₀</div>
+    <div class="qfig"><!--FIG:p5--></div>
+    <div class="solution hidden">
+      <div class="step"><div class="step-label">ขั้นที่ 0 · ค่าที่กำหนด</div><div class="step-body"><div class="given"><span>q₀ = 1.0 μC</span><span>q<sub>A</sub> = 3.0 μC</span><span>q<sub>B</sub> = 4.0 μC</span><span>r = 0.30 m ทั้งคู่</span></div></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 1 · แรงจาก A และ B</div><div class="step-body"><div class="mjx"><!--EQ:p5a--></div><div class="mjx"><!--EQ:p5b--></div>
+        <div class="note">A ผลัก q₀ ลงด้านล่าง · B ผลัก q₀ ไปทางขวา — สองแรงตั้งฉากกัน</div></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 2 · ขนาดแรงลัพธ์</div><div class="step-body"><div class="mjx"><!--EQ:p5c--></div></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 3 · ทิศ</div><div class="step-body"><div class="mjx"><!--EQ:p5d--></div>
+        <span class="ans">แรงลัพธ์ 0.50 N ทำมุม 37° ใต้แนวราบไปทางขวา</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="topbar"><span class="badge">โจทย์ 6</span><span class="lv hard">ยาก</span><button class="solbtn" onclick="toggleSol(this)">🔍 ดูเฉลย</button></div>
+  <div class="qwrap">
+    <div class="question">จุดประจุ q₁ = +1.0 μC และ q₂ = +4.0 μC วางห่างกัน 0.90 m จุด P บนเส้นตรงที่ต่อประจุทั้งสอง ซึ่งประจุใดก็ตามที่วางไว้จะมีแรงลัพธ์เป็นศูนย์ อยู่ห่างจาก q₁ เท่าใด</div>
+    <div class="qfig"><!--FIG:p6--></div>
+    <div class="solution hidden">
+      <div class="step"><div class="step-label">ขั้นที่ 0 · วิเคราะห์</div><div class="step-body"><div class="given"><span>q₁ = 1.0 μC</span><span>q₂ = 4.0 μC</span><span>d = 0.90 m</span><span>ให้ P ห่าง q₁ = x</span></div>
+        <div class="note">ประจุชนิดเดียวกัน แรงสองแรงจะตรงข้ามกันได้เฉพาะ<b>ระหว่าง</b>ประจุทั้งสอง และ P ต้องใกล้ประจุที่<b>เล็กกว่า</b></div></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 1 · ให้แรงเท่ากัน</div><div class="step-body"><div class="mjx"><!--EQ:p6a--></div></div></div>
+      <div class="step"><div class="step-label">ขั้นที่ 2 · แก้สมการ</div><div class="step-body"><div class="mjx"><!--EQ:p6b--></div><div class="mjx"><!--EQ:p6c--></div>
+        <span class="ans">P อยู่ห่างจาก q₁ เป็นระยะ 0.30 m (ห่าง q₂ 0.60 m)</span>
+        <div class="note">q ของประจุที่วางที่ P ตัดออกจากสมการ คำตอบจึงไม่ขึ้นกับชนิดหรือขนาดของประจุนั้น</div></div></div>
+    </div>
+  </div>
+</section>
+</SLIDES>
+<SCRIPT>
+function toggleSol(btn){
+  const sl=btn.closest('.slide'); const el=sl.querySelector('.solution');
+  const hidden=el.classList.toggle('hidden');
+  btn.innerHTML = hidden ? '🔍 ดูเฉลย' : '✖ ซ่อนเฉลย';
+  sl.querySelector('.qwrap').classList.toggle('solved', !hidden);
+}
+</SCRIPT>

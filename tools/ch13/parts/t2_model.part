@@ -1,0 +1,437 @@
+<TITLE>แบบจำลอง — กฎของคูลอมบ์</TITLE>
+<CSS>
+.cap.dk{color:#9DB5CC;}
+.ttab{width:100%;border-collapse:collapse;font-family:'Prompt';font-size:1.9vh;color:#fff;}
+.ttab th{font-family:'Kanit';font-weight:500;color:var(--foam);text-align:right;padding:.2vh .3vw;border-bottom:1px solid #2C4A70;}
+.ttab td{text-align:right;padding:.2vh .3vw;}
+.ttab td.k{color:var(--sun);font-weight:600;}
+.ctl .row{display:flex;gap:.5vw;align-items:center;}
+.ctl .row select{flex:1;}
+</CSS>
+<SLIDES>
+<!-- A -->
+<section class="slide">
+  <div class="topbar"><span class="badge alt">แบบจำลอง A</span><h2>ประจุคู่ — ปรับ q₁ q₂ และ r</h2></div>
+  <div class="lead">ลาก <b>q₂</b> หรือปรับค่าประจุ ดู<b>ลูกศรแรง</b>บนประจุทั้งสอง และ<b>จุดบนกราฟ F–r</b> ที่เปลี่ยนตาม</div>
+  <div class="cols">
+    <div class="col w60"><div class="preview-wrap" onclick="openFull('A')"><canvas id="cvAp"></canvas><span class="preview-hint">▶ คลิกเพื่อเปิดเต็มจอ</span></div></div>
+    <div class="col">
+      <div class="card info"><h4>🎛️ ลองทำ</h4><ul><li>กด r × 2 แล้วดูว่าแรงลดเหลือเท่าใด</li><li>เปลี่ยนเครื่องหมายของ q₂</li><li>ให้ q₁ ≠ q₂ แล้วเทียบลูกศรบนประจุทั้งสอง</li></ul></div>
+      <div class="formula"><span class="flabel">คำนวณจาก</span><div class="mjx small" style="font-size:2.8vh"><!--EQ:coul--></div></div>
+      <div class="card key"><h4>📏 ลูกศรยาวตามขนาดแรงจริง</h4><p>ลูกศรยาวเป็นสัดส่วนกับ F (ระยะใกล้มากลูกศรจะถูกตัดไม่ให้ล้นจอ)</p></div>
+      <div class="linefig"><!--FIG:lf_pair--></div>
+    </div>
+  </div>
+</section>
+<!-- B -->
+<section class="slide">
+  <div class="topbar"><span class="badge alt">แบบจำลอง B</span><h2>แรงลัพธ์จากหลายประจุ</h2></div>
+  <div class="lead">ลากประจุบนระนาบ ดู<b>แรงจากแต่ละประจุ</b> (สีตามประจุ) และ<b>แรงลัพธ์</b> (สีทอง) ที่กระทำต่อประจุทดสอบ q₀</div>
+  <div class="cols">
+    <div class="col w60"><div class="preview-wrap" onclick="openFull('B')"><canvas id="cvBp"></canvas><span class="preview-hint">▶ คลิกเพื่อเปิดเต็มจอ</span></div></div>
+    <div class="col">
+      <div class="card info"><h4>🎛️ ลองทำ</h4><ul><li>ชุด “แนวเส้นตรง” และ “ตั้งฉาก” ตรงกับตัวอย่างในเนื้อหา</li><li>ชุด “จุดแรงลัพธ์เป็นศูนย์” แล้วลองลาก q₀ ออก</li></ul></div>
+      <div class="formula"><span class="flabel">หลักการซ้อนทับ</span><div class="mjx small" style="font-size:2.6vh"><!--EQ:vsum--></div></div>
+      <div class="card key"><h4>🧭 ตาราง 1 ช่อง = 0.10 m</h4><p>ปล่อยประจุแล้วจะติดตำแหน่งทีละ 0.05 m ให้อ่านระยะง่าย</p></div>
+      <div class="linefig"><!--FIG:lf_vec--></div>
+    </div>
+  </div>
+</section>
+<!-- C -->
+<section class="slide">
+  <div class="topbar"><span class="badge alt">แบบจำลอง C</span><h2>การทดลองเครื่องชั่งการบิดของคูลอมบ์</h2></div>
+  <div class="lead">หมุน<b>หัวบิด</b>เพื่อดันลูกบอลให้เข้าใกล้กัน แล้ว<b>บันทึกผล</b> มุมบิดรวมของลวดบอกขนาดแรง — ทดลองซ้ำแบบคูลอมบ์ ค.ศ. 1785</div>
+  <div class="cols">
+    <div class="col w60"><div class="preview-wrap" onclick="openFull('C')"><canvas id="cvCp"></canvas><span class="preview-hint">▶ คลิกเพื่อเปิดเต็มจอ</span></div></div>
+    <div class="col">
+      <div class="card" style="padding:1vh 1vw">
+        <h4>📜 ผลการทดลองจริงของคูลอมบ์</h4>
+        <table class="t">
+          <tr><th>มุมระหว่างลูกบอล</th><th style="text-align:right">มุมบิดรวม</th></tr>
+          <tr><td>36°</td><td class="num">36°</td></tr>
+          <tr><td>18°</td><td class="num">144°</td></tr>
+          <tr><td>8.5°</td><td class="num">575.5°</td></tr>
+        </table></div>
+      <div class="card key"><h4>🔍 อ่านผล</h4><p>ระยะลดเหลือครึ่ง มุมบิดเพิ่มเป็น <b>4 เท่า</b> → แรงแปรผกผันกับ r²</p></div>
+      <div class="card warn"><h4>⚠️ ประมาณ</h4><p>ใช้มุมระหว่างลูกบอลแทนระยะห่าง ซึ่งใช้ได้เมื่อมุมไม่ใหญ่ — แบบจำลองได้ 9.0° ส่วนคูลอมบ์วัดได้ 8.5°</p></div>
+      <div class="linefig"><!--FIG:lf_pair--></div>
+    </div>
+  </div>
+</section>
+<!-- คำถาม -->
+<section class="slide">
+  <div class="topbar"><span class="badge alt">แบบจำลอง</span><h2>ลองสังเกตจากแบบจำลอง</h2></div>
+  <div class="lead">เปิดแบบจำลอง ทดลองตามคำถาม ให้นักเรียนตอบก่อน แล้วจึงกดดูคำตอบ</div>
+  <div class="cols">
+    <div class="col w55">
+      <div class="card qa"><h4>1. (A) เพิ่ม r จาก 0.20 m เป็น 0.40 m แรงเปลี่ยนอย่างไร</h4>
+        <button class="btn" onclick="this.parentNode.classList.toggle('show')">ดูคำตอบ</button>
+        <div class="ansbox">แรงลดเหลือ <b>1/4</b> ของเดิม เพราะ F แปรผกผันกับ r² — จุดบนกราฟเลื่อนลงตามเส้นโค้ง</div></div>
+      <div class="card qa"><h4>2. (A) เปลี่ยน q₂ จาก +4 เป็น −4 μC อะไรเปลี่ยน อะไรไม่เปลี่ยน</h4>
+        <button class="btn" onclick="this.parentNode.classList.toggle('show')">ดูคำตอบ</button>
+        <div class="ansbox"><b>ขนาดแรงเท่าเดิม</b> แต่<b>ทิศกลับ</b> จากผลักเป็นดูด</div></div>
+      <div class="card qa"><h4>3. (B) ชุด “จุดแรงลัพธ์เป็นศูนย์” ถ้าเปลี่ยน q₀ เป็นประจุลบ แรงลัพธ์ยังเป็นศูนย์หรือไม่</h4>
+        <button class="btn" onclick="this.parentNode.classList.toggle('show')">ดูคำตอบ</button>
+        <div class="ansbox"><b>ยังเป็นศูนย์</b> — แรงทั้งสองกลับทิศพร้อมกันและขนาดยังเท่ากัน ตำแหน่งนี้จึงไม่ขึ้นกับ q₀</div></div>
+      <div class="card qa"><h4>4. (C) ตั้งหัวบิด 0° แล้ว 126° มุมระหว่างลูกบอลและมุมบิดรวมเป็นเท่าใด</h4>
+        <button class="btn" onclick="this.parentNode.classList.toggle('show')">ดูคำตอบ</button>
+        <div class="ansbox">0° → ลูกบอลห่าง 36° บิดรวม 36° · 126° → ห่าง 18° บิดรวม 144° — ระยะครึ่งหนึ่ง แรง <b>4 เท่า</b></div></div>
+      <div class="card qa"><h4>5. (C) กด “ลดประจุครึ่งหนึ่ง” โดยไม่เปลี่ยนหัวบิด ลูกบอลขยับอย่างไร</h4>
+        <button class="btn" onclick="this.parentNode.classList.toggle('show')">ดูคำตอบ</button>
+        <div class="ansbox">แรงผลักลดลง ลูกบอล<b>เข้าใกล้กันมากขึ้น</b> จนแรงผลักที่ระยะใหม่สมดุลกับแรงบิดของลวด — แสดงว่า F ขึ้นกับประจุ</div></div>
+    </div>
+    <div class="col">
+      <div class="pres" style="display:flex;gap:.6vw"><button class="btn big" style="flex:1" onclick="openFull('A')">▶ A</button><button class="btn big" style="flex:1" onclick="openFull('B')">▶ B</button><button class="btn big" style="flex:1" onclick="openFull('C')">▶ C</button></div>
+      <div class="figbox"><!--FIG:invsq--><div class="cap">กราฟ F–r: ระยะ 2 เท่า แรงเหลือ 1/4</div></div>
+    </div>
+  </div>
+</section>
+</SLIDES>
+<FULL>
+<!-- ===== เต็มจอ A ===== -->
+<div class="full" id="fullA">
+  <div class="fhead"><h3>แบบจำลอง A — ประจุคู่และกฎของคูลอมบ์</h3><button class="btn" onclick="closeFull()">✕ กลับไปสไลด์</button></div>
+  <div class="fbody">
+    <div class="fcanvas"><canvas id="cvA"></canvas></div>
+    <div class="panel">
+      <div class="ctl"><label>q₁ (μC) <input type="number" id="nA1" min="-10" max="10" step="1"></label><input type="range" id="rA1" min="-10" max="10" step="1"></div>
+      <div class="ctl"><label>q₂ (μC) <input type="number" id="nA2" min="-10" max="10" step="1"></label><input type="range" id="rA2" min="-10" max="10" step="1"></div>
+      <div class="ctl"><label>ระยะห่าง r (m) <input type="number" id="nAr" min="0.1" max="1" step="0.01"></label><input type="range" id="rAr" min="0.1" max="1" step="0.01">
+        <div class="pres"><button onclick="A.mulR(2)">r × 2</button><button onclick="A.mulR(0.5)">r ÷ 2</button><button onclick="A.mulQ(2)">q₁ × 2</button><button onclick="A.preset()">ค่าตั้งต้น</button></div></div>
+      <div class="ctl"><div class="readout">
+        <span>F = kq₁q₂/r²</span><span><b id="oAF">—</b> N</span>
+        <span>ชนิดของแรง</span><span><b id="oAt">—</b></span></div>
+        <div class="status" id="oAs">—</div></div>
+      <div class="cap dk">ลาก q₂ ในภาพได้ · k = 9.0 × 10⁹ N m²/C²</div>
+    </div>
+  </div>
+</div>
+<!-- ===== เต็มจอ B ===== -->
+<div class="full" id="fullB">
+  <div class="fhead"><h3>แบบจำลอง B — แรงลัพธ์บนประจุทดสอบ q₀</h3><button class="btn" onclick="closeFull()">✕ กลับไปสไลด์</button></div>
+  <div class="fbody">
+    <div class="fcanvas"><canvas id="cvB"></canvas></div>
+    <div class="panel">
+      <div class="ctl"><label>ชุดตัวอย่าง</label>
+        <div class="pres"><button onclick="B.preset('line')">แนวเส้นตรง</button><button onclick="B.preset('right')">ตั้งฉาก</button><button onclick="B.preset('zero')">จุดแรงลัพธ์เป็นศูนย์</button></div></div>
+      <div class="ctl" id="bQs"></div>
+      <div class="ctl"><div class="readout" id="oBr"></div></div>
+      <div class="ctl"><label>สเกลลูกศร <select id="sBs"><option value="150">150 px ต่อ 1 N</option><option value="300" selected>300 px ต่อ 1 N</option><option value="600">600 px ต่อ 1 N</option></select></label>
+        <div class="cap dk">ลากประจุใดก็ได้ · ปล่อยแล้วติดตำแหน่งทุก 0.05 m</div></div>
+    </div>
+  </div>
+</div>
+<!-- ===== เต็มจอ C ===== -->
+<div class="full" id="fullC">
+  <div class="fhead"><h3>แบบจำลอง C — เครื่องชั่งการบิดของคูลอมบ์ (มองจากด้านบน)</h3><button class="btn" onclick="closeFull()">✕ กลับไปสไลด์</button></div>
+  <div class="fbody">
+    <div class="fcanvas"><canvas id="cvC"></canvas></div>
+    <div class="panel">
+      <div class="ctl"><label>มุมหมุนหัวบิด φ (°) <input type="number" id="nCp" min="0" max="900" step="1"></label><input type="range" id="rCp" min="0" max="900" step="1">
+        <div class="pres"><button onclick="C.setPhi(0)">0°</button><button onclick="C.setPhi(126)">126°</button><button onclick="C.setPhi(567)">567°</button></div></div>
+      <div class="ctl"><label>ประจุบนลูกบอล</label>
+        <div class="pres"><button id="bCq1" onclick="C.setQ(1)">เต็ม</button><button id="bCq2" onclick="C.setQ(0.5)">ลดครึ่งหนึ่ง</button><button id="bCq4" onclick="C.setQ(0.25)">เหลือ 1/4</button></div></div>
+      <div class="ctl"><div class="readout">
+        <span>มุมระหว่างลูกบอล θ</span><span><b id="oCt">—</b>°</span>
+        <span>มุมบิดรวม φ + θ</span><span><b id="oCw">—</b>°</span></div>
+        <div class="status" id="oCs">—</div></div>
+      <div class="tog"><button class="on" onclick="C.record()">📝 บันทึกผล</button><button onclick="C.clear()">ล้างตาราง</button></div>
+      <div class="ctl"><table class="ttab" id="oCtab"></table></div>
+    </div>
+  </div>
+</div>
+</FULL>
+<STATE>
+let fullWhich=null, lastT=0;
+const KC=9.0e9;
+const AS={q1:4, q2:3, r:0.30, drag:false};
+const BS={q:[{x:-0.30,y:0,v:2,on:true},{x:0.30,y:0,v:-4,on:true},{x:0,y:0.30,v:3,on:false}], t:{x:0,y:0,v:1}, sc:300, drag:null};
+const CS={phi:0, qf:1, th:36, w:0, rows:[]};
+const COLS=['#FF8A70','#7FD8E8','#B49BFF'];
+const CA=46656;   /* มุมบิดรวม × θ² เมื่อประจุเต็ม (ได้ 36° ที่ φ = 0) */
+</STATE>
+<SCRIPT>
+/* ---------- ตัวช่วยร่วม ---------- */
+function fit(cv){
+  const r=cv.getBoundingClientRect(); const dpr=window.devicePixelRatio||1;
+  const w=Math.round(r.width*dpr), h=Math.round(r.height*dpr);
+  if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; }
+  const ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx,w:r.width,h:r.height};
+}
+function chip(ctx,text,x,y,fs,col,bg){
+  const W=ctx.canvas.width/(window.devicePixelRatio||1), H=ctx.canvas.height/(window.devicePixelRatio||1);
+  ctx.font='600 '+fs+'px Kanit, sans-serif';
+  const tw=ctx.measureText(text).width, pad=fs*0.45;
+  x=Math.max(pad+2,Math.min(x,W-tw-pad-2)); y=Math.max(fs*0.9,Math.min(y,H-fs*0.4));
+  ctx.fillStyle=bg||'rgba(11,31,58,.85)';
+  const rh=fs*1.35; ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(x-pad,y-rh*0.72,tw+pad*2,rh,rh/2); else ctx.rect(x-pad,y-rh*0.72,tw+pad*2,rh);
+  ctx.fill(); ctx.fillStyle=col; ctx.textBaseline='alphabetic'; ctx.fillText(text,x,y);
+}
+function arrowC(ctx,x1,y1,x2,y2,col,w){
+  const L=Math.hypot(x2-x1,y2-y1); if(L<1) return;
+  const a=Math.atan2(y2-y1,x2-x1), h=Math.min(L*0.6,Math.max(9,w*4));
+  ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=w;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2-h*0.7*Math.cos(a),y2-h*0.7*Math.sin(a)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-h*Math.cos(a-0.4),y2-h*Math.sin(a-0.4)); ctx.lineTo(x2-h*Math.cos(a+0.4),y2-h*Math.sin(a+0.4)); ctx.closePath(); ctx.fill();
+}
+function ball(ctx,x,y,q,R,lab){
+  const pos=q>0, zero=Math.abs(q)<1e-9;
+  ctx.fillStyle=zero?'#2C4A70':(pos?'#7A2E22':'#164B66'); ctx.strokeStyle=zero?'#9DB5CC':(pos?'#FF8A70':'#7FD8E8'); ctx.lineWidth=2.4;
+  ctx.beginPath(); ctx.arc(x,y,R,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.lineWidth=Math.max(2,R*0.16); ctx.beginPath(); ctx.moveTo(x-R*0.45,y); ctx.lineTo(x+R*0.45,y); if(pos){ ctx.moveTo(x,y-R*0.45); ctx.lineTo(x,y+R*0.45);} if(!zero) ctx.stroke();
+  if(lab){ ctx.fillStyle='#fff'; ctx.font='600 '+(R*0.8)+'px Kanit, sans-serif'; ctx.textAlign='center'; ctx.fillText(lab,x,y+R*2.0); ctx.textAlign='left'; }
+}
+function fmtN(F){ if(F===0) return '0'; if(F>=100) return F.toFixed(0); if(F>=10) return F.toFixed(1); if(F>=0.1) return F.toFixed(2); if(F>=0.001) return F.toFixed(4); return F.toExponential(2); }
+function sgn(v){ return v>0?'+':(v<0?'−':''); }
+function bindR(rid,nid,fn){ const r=document.getElementById(rid), n=document.getElementById(nid); r.addEventListener('input',()=>fn(r.value)); n.addEventListener('change',()=>fn(n.value)); }
+
+/* ================= A: ประจุคู่ ================= */
+const A={
+  F(r){ return KC*Math.abs(AS.q1*AS.q2)*1e-12/((r||AS.r)**2); },
+  set(k,v){ v=+v; if(isNaN(v)) return; if(k==='r') v=Math.max(0.1,Math.min(1,Math.round(v*100)/100)); else v=Math.max(-10,Math.min(10,Math.round(v))); AS[k]=v; A.sync(); },
+  mulR(m){ A.set('r',AS.r*m); }, mulQ(m){ A.set('q1',AS.q1*m); },
+  preset(){ AS.q1=4; AS.q2=3; AS.r=0.30; A.sync(); },
+  sync(){
+    const s=(id,v)=>{ const e=document.getElementById(id); if(e) e.value=v; };
+    s('rA1',AS.q1); s('nA1',AS.q1); s('rA2',AS.q2); s('nA2',AS.q2); s('rAr',AS.r); s('nAr',AS.r.toFixed(2));
+    const t=(id,v)=>{ const e=document.getElementById(id); if(e) e.textContent=v; };
+    const F=A.F(), p=AS.q1*AS.q2;
+    t('oAF',fmtN(F)); t('oAt',p===0?'ไม่มีแรง':(p>0?'ผลักกัน':'ดูดกัน'));
+    const st=document.getElementById('oAs'); if(st){ st.textContent='F = '+fmtN(F)+' N · ห่าง '+AS.r.toFixed(2)+' m'; st.className='status'+(p>0?' crit':(p<0?' anti':'')); }
+  },
+  geo(w,h){ const x0=w*0.10, x1=w*0.90; return {x0,x1,y:h*0.27,m:(x1-x0)/1.0}; },
+  draw(cv,big){
+    const {ctx,w,h}=fit(cv); if(w<20||h<20) return;
+    ctx.clearRect(0,0,w,h);
+    const fs=Math.max(12,Math.min(w,h*1.7)*0.024);
+    const G=A.geo(w,h), xa=G.x0, xb=G.x0+AS.r*G.m, y=G.y, R=Math.min(h*0.06,w*0.035);
+    // ไม้บรรทัด
+    ctx.strokeStyle='rgba(212,228,238,.35)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(G.x0,y+R*2.6); ctx.lineTo(G.x1,y+R*2.6); ctx.stroke();
+    ctx.fillStyle='rgba(212,228,238,.7)'; ctx.font='500 '+(fs*0.72)+'px Prompt'; ctx.textAlign='center';
+    for(let k=0;k<=10;k++){ const x=G.x0+k*0.1*G.m; ctx.fillRect(x-0.5,y+R*2.6-5,1,10); ctx.fillText((k/10).toFixed(1),x,y+R*2.6+fs*1.1); }
+    ctx.textAlign='left';
+    chip(ctx,'r = '+AS.r.toFixed(2)+' m',(xa+xb)/2-fs*2.5,y-R*2.6,fs*0.9,'#F4B740');
+    ctx.strokeStyle='#F4B740'; ctx.lineWidth=1.6; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(xa,y-R*1.8); ctx.lineTo(xb,y-R*1.8); ctx.stroke(); ctx.setLineDash([]);
+    // ลูกศรแรง: ยาวสูงสุดเมื่อ r = 0.10 m
+    const Fmax=A.F(0.1), F=A.F(), p=AS.q1*AS.q2;
+    const Fref=A.F(0.2), L=Fref>0?Math.min(w*0.36,(F/Fref)*w*0.16):0;
+    const col=p>0?'#FF8A70':'#12B886';
+    if(p!==0&&L>0.5){
+      const d=p>0?-1:1;   // บน q1: ผลัก → ซ้าย, ดูด → ขวา
+      arrowC(ctx,xa+d*R*(d>0?1:1),y,xa+d*(R+L),y,col,Math.max(3,fs*0.22));
+      arrowC(ctx,xb-d*R,y,xb-d*(R+L),y,col,Math.max(3,fs*0.22));
+      chip(ctx,'F = '+fmtN(F)+' N',xb+(p>0?R+fs*0.5:-R-fs*7),y-R-fs*0.3,fs*0.85,col);
+    }
+    ball(ctx,xa,y,AS.q1,R,'q₁ = '+sgn(AS.q1)+Math.abs(AS.q1)+' μC');
+    ball(ctx,xb,y,AS.q2,R,'q₂ = '+sgn(AS.q2)+Math.abs(AS.q2)+' μC');
+    // กราฟ F–r
+    const gx0=w*0.10, gx1=w*0.90, gy0=h*0.93, gy1=h*0.52;
+    ctx.strokeStyle='rgba(212,228,238,.6)'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(gx0,gy1-8); ctx.lineTo(gx0,gy0); ctx.lineTo(gx1+8,gy0); ctx.stroke();
+    chip(ctx,'F (N)',gx0+4,gy1-fs*0.2,fs*0.8,'#D4E4EE','rgba(0,0,0,0)');
+    chip(ctx,'r (m)',gx1-fs*2,gy0-fs*0.5,fs*0.8,'#D4E4EE','rgba(0,0,0,0)');
+    if(Fmax>0){
+      const X=r=>gx0+(r/1.0)*(gx1-gx0), Y=Fv=>gy0-(Fv/Fmax)*(gy0-gy1);
+      ctx.strokeStyle='#7FD8E8'; ctx.lineWidth=2.4; ctx.beginPath();
+      for(let r=0.1;r<=1.0001;r+=0.005){ const xx=X(r), yy=Y(A.F(r)); r<0.1001?ctx.moveTo(xx,yy):ctx.lineTo(xx,yy); } ctx.stroke();
+      const px=X(AS.r), py=Y(F);
+      ctx.strokeStyle='rgba(244,183,64,.7)'; ctx.setLineDash([4,4]); ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(px,gy0); ctx.lineTo(px,py); ctx.lineTo(gx0,py); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle='#F4B740'; ctx.beginPath(); ctx.arc(px,py,Math.max(5,fs*0.35),0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='rgba(212,228,238,.7)'; ctx.font='500 '+(fs*0.7)+'px Prompt'; ctx.textAlign='center';
+      for(let k=1;k<=10;k++){ const x=X(k/10); ctx.fillRect(x-0.5,gy0-4,1,8); if(k%2===0) ctx.fillText((k/10).toFixed(1),x,gy0+fs*1.0); }
+      ctx.textAlign='left';
+      chip(ctx,fmtN(F)+' N',px+fs*0.6,py-fs*0.2,fs*0.8,'#F4B740');
+    } else chip(ctx,'ประจุตัวใดตัวหนึ่งเป็นศูนย์ → ไม่มีแรง',gx0+fs,(gy0+gy1)/2,fs*0.9,'#D4E4EE');
+  },
+  pick(cv,ev){ const r=cv.getBoundingClientRect(), x=ev.clientX-r.left, y=ev.clientY-r.top; const G=A.geo(r.width,r.height); return {x,y,G}; }
+};
+
+/* ================= B: หลายประจุ ================= */
+const PRE={
+  line:{q:[{x:-0.30,y:0,v:2,on:true},{x:0.30,y:0,v:-4,on:true},{x:0,y:0.30,v:3,on:false}],t:{x:0,y:0,v:1}},
+  right:{q:[{x:0,y:0.30,v:3,on:true},{x:-0.30,y:0,v:4,on:true},{x:0.30,y:0.30,v:-2,on:false}],t:{x:0,y:0,v:1}},
+  zero:{q:[{x:-0.45,y:0,v:1,on:true},{x:0.45,y:0,v:4,on:true},{x:0,y:0.35,v:2,on:false}],t:{x:-0.15,y:0,v:1}}
+};
+const B={
+  preset(k){ const p=PRE[k]; BS.q=p.q.map(o=>({...o})); BS.t={...p.t}; B.ui(); },
+  forces(){
+    const out=[];
+    BS.q.forEach((c,i)=>{
+      if(!c.on||c.v===0){ out.push(null); return; }
+      const dx=BS.t.x-c.x, dy=BS.t.y-c.y, r=Math.hypot(dx,dy);
+      if(r<0.02){ out.push(null); return; }
+      const F=KC*c.v*BS.t.v*1e-12/(r*r);           // F>0 = ผลัก (ทิศออกจาก c)
+      out.push({fx:F*dx/r, fy:F*dy/r, F:Math.abs(F), r});
+    });
+    return out;
+  },
+  ui(){
+    const box=document.getElementById('bQs'); if(!box) return;
+    const opts=v=>{ let s=''; for(let k=-5;k<=5;k++) s+='<option value="'+k+'"'+(k===v?' selected':'')+'>'+(k>0?'+':(k<0?'−':''))+Math.abs(k)+' μC</option>'; return s; };
+    box.innerHTML=BS.q.map((c,i)=>'<div class="row"><button class="'+(c.on?'on':'')+'" style="font-family:Kanit;font-size:1.9vh;border-radius:.8vh;border:1px solid #2C4A70;padding:.2vh .6vw;cursor:pointer;background:'+(c.on?COLS[i]:'#173A63')+';color:'+(c.on?'#0B1F3A':'#fff')+'" onclick="B.toggle('+i+')">'+'ABC'[i]+'</button><select onchange="B.val('+i+',this.value)">'+opts(c.v)+'</select></div>').join('')
+      +'<div class="row"><span style="font-family:Kanit;font-size:1.9vh;color:#F4B740;min-width:2.4vw">q₀</span><select onchange="B.val(-1,this.value)">'+opts(BS.t.v)+'</select></div>';
+    B.sync();
+  },
+  toggle(i){ BS.q[i].on=!BS.q[i].on; B.ui(); },
+  val(i,v){ v=+v; if(i<0) BS.t.v=v; else BS.q[i].v=v; B.sync(); },
+  sync(){
+    const f=B.forces(); let sx=0, sy=0; let html='';
+    f.forEach((o,i)=>{ if(o){ sx+=o.fx; sy+=o.fy; html+='<span style="color:'+COLS[i]+'">แรงจาก '+'ABC'[i]+' (r = '+o.r.toFixed(2)+' m)</span><span><b>'+fmtN(o.F)+'</b> N</span>'; } });
+    const Fn=Math.hypot(sx,sy);
+    let ang=Math.atan2(sy,sx)*180/Math.PI;
+    html+='<span style="color:#F4B740">แรงลัพธ์</span><span><b>'+(Fn<5e-4?'0':fmtN(Fn))+'</b> N</span>';
+    if(Fn>=5e-4) html+='<span>ทิศ (วัดจาก +x ทวนเข็ม)</span><span><b>'+((ang+360)%360).toFixed(0)+'</b>°</span>';
+    const r=document.getElementById('oBr'); if(r) r.innerHTML=html;
+    return {sx,sy,Fn,f};
+  },
+  geo(w,h){ const m=Math.min(w/1.6,h/1.15); return {cx:w*0.5,cy:h*0.52,m}; },
+  draw(cv,big){
+    const {ctx,w,h}=fit(cv); if(w<20||h<20) return;
+    ctx.clearRect(0,0,w,h);
+    const fs=Math.max(12,Math.min(w,h*1.7)*0.024);
+    const G=B.geo(w,h), P=(x,y)=>({x:G.cx+x*G.m, y:G.cy-y*G.m});
+    // ตาราง 0.10 m
+    ctx.strokeStyle='rgba(212,228,238,.08)'; ctx.lineWidth=1;
+    for(let k=-12;k<=12;k++){ const a=P(k/10,0), b=P(0,k/10); ctx.beginPath(); ctx.moveTo(a.x,0); ctx.lineTo(a.x,h); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0,b.y); ctx.lineTo(w,b.y); ctx.stroke(); }
+    const R=Math.max(10,G.m*0.045);
+    const res=B.sync();
+    const t=P(BS.t.x,BS.t.y), sc=BS.sc*(big?1:0.6)*(G.m/500);
+    const cap=Math.min(w,h)*0.45;
+    const vec=(fx,fy,col,wd)=>{ let dx=fx*sc, dy=-fy*sc, L=Math.hypot(dx,dy); if(L>cap){ dx*=cap/L; dy*=cap/L; } arrowC(ctx,t.x,t.y,t.x+dx,t.y+dy,col,wd); return {x:t.x+dx,y:t.y+dy}; };
+    // เส้นประจากประจุถึง q0
+    BS.q.forEach((c,i)=>{ if(!c.on) return; const a=P(c.x,c.y); ctx.strokeStyle='rgba(212,228,238,.25)'; ctx.setLineDash([5,5]); ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(t.x,t.y); ctx.stroke(); ctx.setLineDash([]); });
+    // แรงย่อยแบบต่อหัวต่อหาง (จาง)
+    let cx0=t.x, cy0=t.y;
+    res.f.forEach((o,i)=>{ if(!o) return; vec(o.fx,o.fy,COLS[i],Math.max(2.5,fs*0.18)); });
+    if(res.f.filter(Boolean).length>1){
+      ctx.globalAlpha=0.35; let x=t.x, y=t.y;
+      res.f.forEach((o,i)=>{ if(!o) return; const nx=x+o.fx*sc, ny=y-o.fy*sc; arrowC(ctx,x,y,nx,ny,COLS[i],2); x=nx; y=ny; });
+      ctx.globalAlpha=1;
+    }
+    if(res.Fn>5e-4){ const e=vec(res.sx,res.sy,'#F4B740',Math.max(4,fs*0.28)); chip(ctx,'ΣF = '+fmtN(res.Fn)+' N',e.x+fs*0.4,e.y-fs*0.4,fs*0.85,'#F4B740'); }
+    else chip(ctx,'แรงลัพธ์ = 0',t.x+fs*0.8,t.y-fs*1.2,fs*0.9,'#12B886');
+    BS.q.forEach((c,i)=>{ if(!c.on) return; const a=P(c.x,c.y); ball(ctx,a.x,a.y,c.v,R,null); chip(ctx,'ABC'[i]+' '+sgn(c.v)+Math.abs(c.v)+' μC',a.x+R*1.1,a.y-R*1.1,fs*0.78,COLS[i]); });
+    ball(ctx,t.x,t.y,BS.t.v,R*0.8,null); ctx.strokeStyle='#F4B740'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(t.x,t.y,R*0.8+4,0,Math.PI*2); ctx.stroke();
+    chip(ctx,'q₀ '+sgn(BS.t.v)+Math.abs(BS.t.v)+' μC',t.x-R*4.5,t.y+R*2.2,fs*0.78,'#F4B740');
+    chip(ctx,'1 ช่อง = 0.10 m',w*0.02,h*0.96,fs*0.75,'#D4E4EE','rgba(0,0,0,0)');
+  },
+  hit(cv,ev){
+    const r=cv.getBoundingClientRect(), G=B.geo(r.width,r.height);
+    const x=(ev.clientX-r.left-G.cx)/G.m, y=-(ev.clientY-r.top-G.cy)/G.m;
+    return {x,y,G};
+  }
+};
+
+/* ================= C: เครื่องชั่งการบิด ================= */
+const C={
+  eq(){ // หา θ สมดุล: (φ+θ)θ² = CA·qf
+    let lo=0.2, hi=180; const f=t=>(CS.phi+t)*t*t-CA*CS.qf;
+    for(let i=0;i<60;i++){ const m=(lo+hi)/2; if(f(m)>0) hi=m; else lo=m; } return (lo+hi)/2;
+  },
+  setPhi(v){ v=Math.max(0,Math.min(900,Math.round(+v)||0)); CS.phi=v; C.sync(); },
+  setQ(f){ CS.qf=f; C.sync(); },
+  record(){ const th=CS.th; CS.rows.push({phi:CS.phi,th,tot:CS.phi+th,qf:CS.qf}); C.sync(); },
+  clear(){ CS.rows=[]; C.sync(); },
+  sync(){
+    const s=(id,v)=>{ const e=document.getElementById(id); if(e) e.value=v; };
+    s('rCp',CS.phi); s('nCp',CS.phi);
+    const t=(id,v)=>{ const e=document.getElementById(id); if(e) e.textContent=v; };
+    t('oCt',CS.th.toFixed(1)); t('oCw',(CS.phi+CS.th).toFixed(1));
+    const moving=Math.abs(CS.w)>0.3||Math.abs(CS.th-C.eq())>0.15;
+    const st=document.getElementById('oCs'); if(st){ st.textContent=moving?'ลูกบอลกำลังแกว่ง…':'สมดุลแล้ว บันทึกผลได้'; st.className='status'+(moving?'':' anti'); }
+    [['bCq1',1],['bCq2',0.5],['bCq4',0.25]].forEach(([id,f])=>{ const e=document.getElementById(id); if(e) e.classList.toggle('on',CS.qf===f); });
+    const tb=document.getElementById('oCtab');
+    if(tb) tb.innerHTML='<tr><th>φ</th><th>θ</th><th>บิดรวม</th><th>บิดรวม×θ²</th></tr>'+CS.rows.map(r=>'<tr><td>'+r.phi+'</td><td>'+r.th.toFixed(1)+'</td><td>'+r.tot.toFixed(1)+'</td><td class="k">'+Math.round(r.tot*r.th*r.th)+(r.qf<1?' ('+(r.qf===0.5?'½q':'¼q')+')':'')+'</td></tr>').join('');
+  },
+  step(dt){
+    const target=C.eq();
+    // แกว่งแบบหน่วง รอบจุดสมดุล (ภาพ ไม่ใช่สเกลเวลาจริง)
+    const k=6, c=2.6;
+    const a=-k*(CS.th-target)-c*CS.w;
+    CS.w+=a*dt; CS.th+=CS.w*dt; if(CS.th<0.5){ CS.th=0.5; CS.w=0; }
+  },
+  draw(cv,big){
+    const {ctx,w,h}=fit(cv); if(w<20||h<20) return;
+    ctx.clearRect(0,0,w,h);
+    const fs=Math.max(12,Math.min(w,h*1.7)*0.024);
+    const cx=w*0.42, cy=h*0.52, Rc=Math.min(w*0.36,h*0.42), Rb=Rc*0.82;
+    // กรอบกระบอกแก้ว + สเกลมุม
+    ctx.strokeStyle='#5D7FA3'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(cx,cy,Rc,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='rgba(212,228,238,.75)'; ctx.font='500 '+(fs*0.7)+'px Prompt'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    for(let d=0;d<360;d+=2){ const a=(-90-d)*Math.PI/180, L=d%10===0?10:5; ctx.strokeStyle='rgba(244,183,64,.7)'; ctx.lineWidth=d%10===0?1.6:1; ctx.beginPath(); ctx.moveTo(cx+Rc*Math.cos(a),cy+Rc*Math.sin(a)); ctx.lineTo(cx+(Rc-L)*Math.cos(a),cy+(Rc-L)*Math.sin(a)); ctx.stroke(); if(d%30===0&&d<=90) ctx.fillText(d+'°',cx+(Rc+fs*1.0)*Math.cos(a),cy+(Rc+fs*1.0)*Math.sin(a)); }
+    ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+    // ลูกบอลคงที่ที่มุม 0° (ด้านบน) · ลูกบอลบนก้านที่มุม θ (วัดทวนเข็มจากลูกบอลคงที่)
+    const a0=-Math.PI/2, a1=a0-CS.th*Math.PI/180;
+    const R=Math.max(9,Rc*0.06);
+    // ก้าน
+    ctx.strokeStyle='#D4E4EE'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(cx+Rb*Math.cos(a1),cy+Rb*Math.sin(a1)); ctx.lineTo(cx-Rb*0.85*Math.cos(a1),cy-Rb*0.85*Math.sin(a1)); ctx.stroke();
+    ctx.fillStyle='#9DB5CC'; ctx.beginPath(); ctx.arc(cx-Rb*0.85*Math.cos(a1),cy-Rb*0.85*Math.sin(a1),R*0.8,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#D4E4EE'; ctx.beginPath(); ctx.arc(cx,cy,4,0,Math.PI*2); ctx.fill();
+    chip(ctx,'ลวดแขวน (จุดหมุน)',cx+fs*0.6,cy+fs*1.6,fs*0.72,'#D4E4EE');
+    // ส่วนโค้งแสดงมุม θ (ศูนย์กลางที่จุดหมุน)
+    ctx.strokeStyle='#F4B740'; ctx.lineWidth=2.4; ctx.beginPath(); ctx.arc(cx,cy,Rb*0.55,a1,a0,false); ctx.stroke();
+    const am=(a0+a1)/2; chip(ctx,'θ = '+CS.th.toFixed(1)+'°',cx+Rb*0.62*Math.cos(am)-fs*2.6,cy+Rb*0.62*Math.sin(am)+fs*0.3,fs*0.85,'#F4B740');
+    ctx.strokeStyle='rgba(212,228,238,.3)'; ctx.setLineDash([4,4]); ctx.lineWidth=1.2;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Rb*Math.cos(a0),cy+Rb*Math.sin(a0)); ctx.stroke(); ctx.setLineDash([]);
+    // ลูกบอล + แรงผลัก
+    const fx=cx+Rb*Math.cos(a0), fy=cy+Rb*Math.sin(a0), mx=cx+Rb*Math.cos(a1), my=cy+Rb*Math.sin(a1);
+    ball(ctx,fx,fy,1,R,null); ball(ctx,mx,my,1,R,null);
+    chip(ctx,'ลูกบอลคงที่',fx+R*1.4,fy-R*0.6,fs*0.72,'#FF8A70');
+    const Fr=CA*CS.qf/(CS.th*CS.th);       // ∝ แรง (หน่วยมุมบิด)
+    const L=Math.min(Rc*0.5,Fr*Rc/400);      // ทิศสัมผัสที่ทำให้ θ เพิ่ม (ห่างจากลูกบอลคงที่)
+    arrowC(ctx,mx,my,mx+L*Math.sin(a1),my-L*Math.cos(a1),'#12B886',3);
+    // หัวบิด (หน้าปัด)
+    const hx=w*0.86, hy=h*0.24, hr=Math.min(w,h)*0.09;
+    ctx.strokeStyle='#D4E4EE'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(hx,hy,hr,0,Math.PI*2); ctx.stroke();
+    const ha=-Math.PI/2-CS.phi*Math.PI/180;
+    ctx.strokeStyle='#F4B740'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(hx,hy); ctx.lineTo(hx+hr*0.85*Math.cos(ha),hy+hr*0.85*Math.sin(ha)); ctx.stroke();
+    chip(ctx,'หัวบิด φ = '+CS.phi+'°',hx-hr*1.1,hy+hr+fs*1.3,fs*0.8,'#F4B740');
+    const tot=CS.phi+CS.th;
+    chip(ctx,'มุมบิดรวม = '+tot.toFixed(1)+'° ∝ แรง',hx-hr*1.5,hy+hr+fs*3.0,fs*0.8,'#12B886');
+    if(CS.qf<1) chip(ctx,'ประจุ '+(CS.qf===0.5?'ครึ่งหนึ่ง':'1/4'),w*0.02,h*0.08,fs*0.85,'#FF8A70');
+    chip(ctx,'ภาพมองจากด้านบน · ลูกศรเขียว = แรงผลัก',w*0.02,h*0.96,fs*0.72,'#D4E4EE','rgba(0,0,0,0)');
+  }
+};
+
+/* ---------- เปิด/ปิดเต็มหน้า + ลูป ---------- */
+function openFull(k){ fullWhich=k; document.body.classList.add('full-open'); document.querySelectorAll('.full').forEach(f=>f.classList.toggle('on',f.id==='full'+k)); A.sync(); B.ui(); C.sync(); }
+function closeFull(){ fullWhich=null; document.body.classList.remove('full-open'); document.querySelectorAll('.full').forEach(f=>f.classList.remove('on')); }
+let syncT=0;
+function loop(ts){
+  const dt=lastT?Math.min(0.05,(ts-lastT)/1000):0; lastT=ts;
+  C.step(dt); syncT+=dt; if(syncT>0.2){ syncT=0; if(fullWhich==='C') C.sync(); }
+  if(fullWhich==='A') A.draw(document.getElementById('cvA'),true);
+  else if(fullWhich==='B') B.draw(document.getElementById('cvB'),true);
+  else if(fullWhich==='C') C.draw(document.getElementById('cvC'),true);
+  else if(cur===0) A.draw(document.getElementById('cvAp'),false);
+  else if(cur===1) B.draw(document.getElementById('cvBp'),false);
+  else if(cur===2) C.draw(document.getElementById('cvCp'),false);
+  requestAnimationFrame(loop);
+}
+(function init(){
+  bindR('rA1','nA1',v=>A.set('q1',v)); bindR('rA2','nA2',v=>A.set('q2',v)); bindR('rAr','nAr',v=>A.set('r',v));
+  bindR('rCp','nCp',v=>C.setPhi(v));
+  document.getElementById('sBs').addEventListener('change',e=>{ BS.sc=+e.target.value; });
+  // ลาก q2 (A)
+  const cA=document.getElementById('cvA');
+  cA.addEventListener('pointerdown',ev=>{ const p=A.pick(cA,ev); const xb=p.G.x0+AS.r*p.G.m; if(Math.abs(p.x-xb)<40&&Math.abs(p.y-p.G.y)<50){ AS.drag=true; cA.setPointerCapture(ev.pointerId);} });
+  cA.addEventListener('pointermove',ev=>{ if(!AS.drag) return; const p=A.pick(cA,ev); A.set('r',(p.x-p.G.x0)/p.G.m); });
+  cA.addEventListener('pointerup',()=>{ AS.drag=false; });
+  // ลากประจุ (B)
+  const cB=document.getElementById('cvB');
+  cB.addEventListener('pointerdown',ev=>{
+    const p=B.hit(cB,ev); const tol=0.07;
+    if(Math.hypot(p.x-BS.t.x,p.y-BS.t.y)<tol) BS.drag='t';
+    else BS.q.forEach((c,i)=>{ if(c.on&&Math.hypot(p.x-c.x,p.y-c.y)<tol) BS.drag=i; });
+    if(BS.drag!==null) cB.setPointerCapture(ev.pointerId);
+  });
+  cB.addEventListener('pointermove',ev=>{ if(BS.drag===null) return; const p=B.hit(cB,ev); const o=BS.drag==='t'?BS.t:BS.q[BS.drag]; o.x=Math.max(-0.75,Math.min(0.75,p.x)); o.y=Math.max(-0.5,Math.min(0.5,p.y)); });
+  cB.addEventListener('pointerup',()=>{ if(BS.drag===null) return; const o=BS.drag==='t'?BS.t:BS.q[BS.drag]; o.x=Math.round(o.x*20)/20; o.y=Math.round(o.y*20)/20; BS.drag=null; });
+  A.sync(); B.ui(); C.sync();
+})();
+function onSlide(i){ closeFull(); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('full-open')) closeFull(); });
+window.addEventListener('message',ev=>{ const d=ev.data||{}; if(d.__chap==='hide') closeFull(); });
+requestAnimationFrame(loop);
+</SCRIPT>

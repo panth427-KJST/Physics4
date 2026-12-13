@@ -1,0 +1,167 @@
+<TITLE>13.2 กฎของคูลอมบ์</TITLE>
+<CSS>
+.row2{display:flex;gap:1.6vw;}
+.row2>.card{flex:1;}
+.exline{display:flex;flex-direction:column;gap:.6vh;align-items:flex-start;}
+.ans{background:#FFF5DC;border:1px solid var(--sun);border-radius:.9vh;padding:.6vh 1vw;font-family:'Kanit';font-weight:600;font-size:2.3vh;color:var(--deep);}
+table.t td.y{font-family:'Prompt';font-weight:700;color:var(--wave);white-space:nowrap;width:7vw;}
+table.t td.c{text-align:center;font-family:'Prompt';font-weight:600;}
+table.t th.c{text-align:center;}
+.steps3{display:flex;flex-direction:column;gap:1vh;}
+.steps3 .card h4{font-size:2.35vh;}
+</CSS>
+<SLIDES>
+<!-- 1 ประวัติ -->
+<section class="slide">
+  <div class="topbar"><span class="badge">13.2</span><h2>ชาร์ล-โอกุสแต็ง เดอ คูลอมบ์ (ค.ศ. 1736–1806)</h2></div>
+  <div class="lead">วิศวกรทหารและนักฟิสิกส์ชาวฝรั่งเศส ผู้<b>วัดแรงระหว่างประจุไฟฟ้าได้เป็นคนแรก</b> ด้วยเครื่องมือที่เขาพัฒนาขึ้นเอง คือ<b>เครื่องชั่งการบิด</b></div>
+  <div class="cols">
+    <div class="col w45">
+      <div class="card" style="padding:1vh 1vw">
+        <table class="t">
+          <tr><td class="y">1736</td><td>เกิดที่เมืองอองกูแลม ประเทศฝรั่งเศส</td></tr>
+          <tr><td class="y">1764–1772</td><td>วิศวกรทหาร ควบคุมการสร้างป้อมบูร์บงบนเกาะมาร์ตินีก ทะเลแคริบเบียน</td></tr>
+          <tr><td class="y">1777</td><td>ได้รางวัลจากบทความเรื่องเข็มทิศ ซึ่งเริ่มศึกษา<b>การบิดของเส้นลวด</b></td></tr>
+          <tr><td class="y">1785</td><td>ใช้เครื่องชั่งการบิดวัดแรงไฟฟ้า สรุปว่าแรง<b>แปรผกผันกับกำลังสองของระยะทาง</b></td></tr>
+          <tr><td class="y">1806</td><td>ถึงแก่กรรมที่กรุงปารีส</td></tr>
+        </table>
+      </div>
+      <div class="card key"><h4>🏷️ ชื่อของเขาอยู่ในหน่วย</h4>
+        <p>หน่วยของประจุไฟฟ้าในระบบเอสไอ คือ <b>คูลอมบ์ (C)</b> ตั้งเพื่อเป็นเกียรติแก่เขา</p></div>
+      <div class="card info"><h4>🔧 ผลงานด้านอื่น</h4>
+        <p>แรงเสียดทาน ความแข็งแรงของโครงสร้าง และแรงแม่เหล็ก ซึ่งก็พบว่าเป็นกฎกำลังสองผกผันเช่นกัน</p></div>
+    </div>
+    <div class="col">
+      <div class="figbox"><!--FIG:torsion--></div>
+      <div class="card ok"><h4>🎯 หลักการของเครื่องชั่งการบิด</h4>
+        <p>ลวดยิ่งถูกบิดมาก ยิ่งออกแรงต้านมาก มุมที่ต้องบิดเพื่อให้ลูกบอลอยู่นิ่งจึง<b>บอกขนาดของแรงไฟฟ้า</b> วัดแรงเล็กมากได้แม่นยำ</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 กฎ -->
+<section class="slide">
+  <div class="topbar"><span class="badge">13.2</span><h2>กฎของคูลอมบ์</h2></div>
+  <div class="lead">แรงไฟฟ้าระหว่างจุดประจุสองจุด <b>แปรผันตรงกับผลคูณของขนาดประจุ</b> และ<b>แปรผกผันกับกำลังสองของระยะห่าง</b></div>
+  <div class="cols">
+    <div class="col w45">
+      <div class="formula"><span class="flabel">กฎของคูลอมบ์</span>
+        <div class="mjx"><!--EQ:coul--></div>
+        <div class="mjx small"><!--EQ:kval--></div>
+        <div class="cap" style="color:#D4E4EE">F (N) · q₁, q₂ (C) · r (m) · k คือค่าคงตัวของคูลอมบ์</div></div>
+      <div class="card key"><h4>➕ แทนเฉพาะขนาดของประจุ</h4>
+        <p>สมการให้<b>ขนาด</b>ของแรง ส่วน<b>ทิศ</b>ดูจากชนิดประจุ: ชนิดเดียวกันผลัก ต่างชนิดดูด แนวแรงอยู่บนเส้นที่ต่อประจุทั้งสอง</p></div>
+      <div class="card warn"><h4>📏 ใช้กับจุดประจุ</h4>
+        <p>ใช้ได้เมื่อขนาดของวัตถุเล็กมากเทียบกับระยะห่าง หรือเป็นทรงกลมที่ประจุกระจายสม่ำเสมอ (วัด r จากจุดศูนย์กลาง)</p></div>
+      <div class="linefig"><!--FIG:lf_pair--></div>
+    </div>
+    <div class="col">
+      <div class="figbox"><!--FIG:cpair--></div>
+      <div class="card ok"><h4>⚖️ แรงคู่กิริยา–ปฏิกิริยา</h4>
+        <p>แรงที่ q₁ กระทำต่อ q₂ กับแรงที่ q₂ กระทำต่อ q₁ มี<b>ขนาดเท่ากันเสมอ</b> ทิศตรงข้าม แม้ประจุทั้งสองมีขนาดไม่เท่ากัน</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 แปรผัน -->
+<section class="slide">
+  <div class="topbar"><span class="badge">13.2</span><h2>แรงไฟฟ้าเปลี่ยนอย่างไรเมื่อ q และ r เปลี่ยน</h2></div>
+  <div class="lead">ระยะห่างเพิ่มเป็น <b>2 เท่า</b> แรงลดเหลือ <b>1/4</b> · เพิ่มเป็น <b>3 เท่า</b> แรงเหลือ <b>1/9</b> — เรียกว่า<b>กฎกำลังสองผกผัน</b></div>
+  <div class="cols">
+    <div class="col w55">
+      <div class="figbox"><!--FIG:invsq--><div class="cap">กราฟ F กับ r ของประจุคู่เดิม — แรงลดลงเร็วมากเมื่อระยะห่างเพิ่ม</div></div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:1vh 1vw">
+        <table class="t">
+          <tr><th>สิ่งที่เปลี่ยน</th><th class="c">แรงใหม่</th></tr>
+          <tr><td>r เพิ่มเป็น 2 เท่า</td><td class="c">F/4</td></tr>
+          <tr><td>r เพิ่มเป็น 3 เท่า</td><td class="c">F/9</td></tr>
+          <tr><td>r ลดเหลือครึ่งหนึ่ง</td><td class="c">4F</td></tr>
+          <tr><td>q₁ เพิ่มเป็น 2 เท่า</td><td class="c">2F</td></tr>
+          <tr><td>q₁ และ q₂ เพิ่มเป็น 2 เท่า</td><td class="c">4F</td></tr>
+        </table>
+      </div>
+      <div class="card ok"><h4>✏️ ลองคิด</h4>
+        <p>ถ้าแยกประจุสองตัวให้ห่างเป็น 2 เท่าของเดิม แรงเป็นเท่าใด</p>
+        <div class="exline"><div class="mjx"><!--EQ:try1--></div></div></div>
+      <div class="linefig"><!--FIG:lf_pair--></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 เทียบแรงโน้มถ่วง -->
+<section class="slide">
+  <div class="topbar"><span class="badge">13.2</span><h2>เปรียบเทียบแรงไฟฟ้ากับแรงโน้มถ่วง</h2></div>
+  <div class="lead">กฎของคูลอมบ์มีรูปแบบเหมือน<b>กฎความโน้มถ่วงของนิวตัน</b> คือแปรผกผันกับ r² แต่มีข้อแตกต่างสำคัญ</div>
+  <div class="cols">
+    <div class="col w55">
+      <div class="row2">
+        <div class="formula" style="flex:1"><span class="flabel">แรงไฟฟ้า</span><div class="mjx"><!--EQ:coul--></div></div>
+        <div class="formula" style="flex:1"><span class="flabel">แรงโน้มถ่วง</span><div class="mjx"><!--EQ:grav--></div></div>
+      </div>
+      <div class="card" style="padding:1vh 1vw">
+        <table class="t">
+          <tr><th>ลักษณะ</th><th>แรงไฟฟ้า</th><th>แรงโน้มถ่วง</th></tr>
+          <tr><td>ขึ้นกับ</td><td>ประจุ q</td><td>มวล m</td></tr>
+          <tr><td>ชนิดของแรง</td><td>ทั้ง<b>ดูดและผลัก</b></td><td><b>ดูด</b>อย่างเดียว</td></tr>
+          <tr><td>ค่าคงตัว</td><td>k = 9.0 × 10⁹</td><td>G = 6.67 × 10⁻¹¹</td></tr>
+          <tr><td>ความแรง</td><td colspan="2">แรงไฟฟ้ามากกว่ามาก</td></tr>
+        </table>
+      </div>
+      <div class="card info"><h4>🌍 แล้วทำไมแรงโน้มถ่วงจึงเด่นในชีวิตประจำวัน</h4>
+        <p>วัตถุขนาดใหญ่ส่วนมาก<b>เป็นกลางทางไฟฟ้า</b> แรงดูดและผลักหักล้างกันเกือบหมด แต่มวลรวมกันได้เสมอ</p></div>
+      <div class="linefig"><!--FIG:lf_pair--></div>
+    </div>
+    <div class="col">
+      <div class="card key"><h4>⚛️ ในอะตอมไฮโดรเจน</h4>
+        <p>แรงไฟฟ้าระหว่างโปรตอนกับอิเล็กตรอน มากกว่าแรงโน้มถ่วงระหว่างทั้งคู่ประมาณ</p>
+        <div class="mjx" style="margin-top:.6vh"><!--EQ:ratio--></div>
+        <p>อัตราส่วนนี้ไม่ขึ้นกับระยะห่าง เพราะทั้งสองแรงแปรผกผันกับ r² เหมือนกัน</p></div>
+      <div class="card warn"><h4>⚡ 1 คูลอมบ์มากแค่ไหน</h4>
+        <p>ประจุ 1 C สองก้อนห่างกัน 1 m ออกแรงต่อกัน <b>9.0 × 10⁹ N</b> เท่ากับน้ำหนักของมวลประมาณ <b>9 × 10⁸ kg</b> — ไฟฟ้าสถิตทั่วไปจึงมีประจุแค่ระดับ μC หรือ nC</p></div>
+      <div class="linefig"><!--FIG:lf_vec--></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 แรงลัพธ์แนวเส้นตรง -->
+<section class="slide">
+  <div class="topbar"><span class="badge">13.2</span><h2>แรงลัพธ์จากหลายประจุ — แนวเส้นตรง</h2></div>
+  <div class="lead">เมื่อมีประจุหลายตัว แรงบนประจุที่สนใจ<b>หาจากแต่ละประจุแยกกัน</b> แล้วนำมา<b>รวมกันแบบเวกเตอร์</b></div>
+  <div class="cols">
+    <div class="col w40">
+      <div class="formula"><span class="flabel">หลักการซ้อนทับ</span><div class="mjx"><!--EQ:vsum--></div></div>
+      <div class="steps3">
+        <div class="card info"><h4>① หาขนาดของแต่ละแรง</h4><p>ใช้กฎของคูลอมบ์ทีละคู่ แทนเฉพาะขนาดของประจุ</p></div>
+        <div class="card info"><h4>② ระบุทิศของแต่ละแรง</h4><p>ชนิดเดียวกันผลักออก ต่างชนิดดูดเข้า วาดลูกศรบนประจุที่สนใจ</p></div>
+        <div class="card key"><h4>③ รวมแบบเวกเตอร์</h4><p>ทิศเดียวกัน <b>บวกกัน</b> · ทิศตรงข้าม <b>ลบกัน</b> ทิศตามแรงที่มากกว่า</p></div>
+      </div>
+      <div class="linefig"><!--FIG:lf_vec--></div>
+    </div>
+    <div class="col">
+      <div class="figbox"><!--FIG:line3--><div class="cap">A ผลัก B ไปทางขวา · C ดูด B ไปทางขวา — สองแรงทิศเดียวกันจึงบวกกัน</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 แรงลัพธ์ตั้งฉาก -->
+<section class="slide">
+  <div class="topbar"><span class="badge">13.2</span><h2>แรงลัพธ์จากหลายประจุ — แรงตั้งฉากกัน</h2></div>
+  <div class="lead">ถ้าแรงสองแรงบนประจุที่สนใจ<b>ตั้งฉากกัน</b> หาขนาดแรงลัพธ์ด้วย<b>ทฤษฎีบทพีทาโกรัส</b> และหาทิศด้วย tan θ</div>
+  <div class="cols">
+    <div class="col w40">
+      <div class="formula"><span class="flabel">แรงสองแรงตั้งฉากกัน</span><div class="mjx" style="font-size:3vh"><!--EQ:pyth--></div>
+        <div class="cap" style="color:#D4E4EE">θ วัดจากแนวของแรงที่ B กระทำ</div></div>
+      <div class="card info"><h4>📐 ตามรูป</h4>
+        <p>F<sub>A</sub> = 0.3 N ลง · F<sub>B</sub> = 0.4 N ไปทางขวา ได้แรงลัพธ์ <b>0.5 N</b> ทำมุม <b>37°</b> ใต้แนวราบ</p></div>
+      <div class="card warn"><h4>⚠️ อย่าบวกขนาดตรง ๆ</h4>
+        <p>0.3 + 0.4 = 0.7 N <b>ผิด</b> — บวกขนาดได้เฉพาะเมื่อแรงอยู่ในแนวเดียวกันและทิศเดียวกัน</p></div>
+      <div class="linefig"><!--FIG:lf_vec--></div>
+    </div>
+    <div class="col">
+      <div class="figbox"><!--FIG:right3--></div>
+    </div>
+  </div>
+</section>
+</SLIDES>

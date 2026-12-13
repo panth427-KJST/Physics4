@@ -24,9 +24,3 @@
 .pitem .no{font-family:'Prompt';font-weight:800;font-size:3.2vh;color:var(--wave);min-width:3vw;}
 .step-body .mjx+.mjx{margin-top:.8vh;}
 
-.pitem{font-size:2.3vh;padding:1vh 1.4vw;}
-/* โจทย์แนวคิด: เฉลยสั้น จึงเก็บรูปไว้ใต้เฉลยแทนการซ่อน */
-.solution{flex:0 0 auto;order:2;}
-.qwrap.solved .qfig{display:flex;order:3;}
-.step-body,.step-label{font-size:2.75vh;}
-

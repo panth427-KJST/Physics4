@@ -1,6 +1,13 @@
 <TITLE>โจทย์แนวคิด 13.1.1–13.1.2</TITLE>
 <CSS>
 .qfig svg{width:100%;}
+.pitem{font-size:2.3vh;padding:1vh 1.4vw;}
+/* โจทย์แนวคิด: เฉลยสั้น จึงเก็บรูปไว้ใต้เฉลยแทนการซ่อน */
+.solution{flex:0 0 auto;order:2;}
+.qwrap.solved .qfig{display:flex;order:3;}
+.step-body,.step-label{font-size:2.75vh;}
+
+
 </CSS>
 <SLIDES>
 <!-- ปก -->

@@ -414,5 +414,131 @@ for i, (t, dk, lf, ang, rodon, fing) in enumerate(st6):
     b += T(cx, 280, t, 15, INK, weight=600)
     if i: b += f'<path d="M{cx-100} 40V290" stroke="#E3D8C2" stroke-width="1.4"/>'
 F['q_escope4'] = svg((800, 296), b)
+
+# ================= 13.2 กฎของคูลอมบ์ =================
+def qball(x, y, s, r=22, lab=None, lab_dy=None):
+    col = POS if s > 0 else NEG
+    fill = '#FDE1DA' if s > 0 else '#DCEEF7'
+    o = f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}" stroke="{col}" stroke-width="2.4"/>' + ch(x, y, s, r * 0.42)
+    if lab:
+        o += T(x, y + (lab_dy if lab_dy is not None else r + 24), lab, 16, INK, weight=600)
+    return o
+
+def dim(x1, x2, y, lab):
+    o = f'<path d="M{x1} {y-8}v16M{x2} {y-8}v16" stroke="{MUTED}" stroke-width="1.6"/>'
+    o += arrow((x1 + x2) / 2, y, x1 + 2, y, MUTED, 1.6, 7) + arrow((x1 + x2) / 2, y, x2 - 2, y, MUTED, 1.6, 7)
+    o += f'<rect x="{(x1+x2)/2-26}" y="{y-13}" width="52" height="24" fill="#fff"/>' + T((x1 + x2) / 2, y + 6, lab, 16, INK, weight=600)
+    return o
+
+def arc(vx, vy, a1, a2, r, col=INK, w=1.8):
+    """ส่วนโค้งศูนย์กลางที่จุดยอด (มุมแบบ svg องศา) sweep คำนวณจากผลต่างมุมจริง"""
+    d = (a2 - a1 + 180) % 360 - 180
+    x1, y1 = vx + r * math.cos(math.radians(a1)), vy + r * math.sin(math.radians(a1))
+    x2, y2 = vx + r * math.cos(math.radians(a2)), vy + r * math.sin(math.radians(a2))
+    return f'<path d="M{x1:.1f} {y1:.1f}A{r} {r} 0 0 {1 if d > 0 else 0} {x2:.1f} {y2:.1f}" stroke="{col}" stroke-width="{w}" fill="none"/>'
+
+def fs_(name, sub):
+    return f'{name}<tspan dy="4" font-size="11">{sub}</tspan>'
+# คู่ประจุ: ผลัก / ดูด
+b = ''
+for (yy, s2, title) in [(80, 1, 'ชนิดเดียวกัน → ผลักกัน'), (245, -1, 'ต่างชนิด → ดูดกัน')]:
+    b += T(300, yy - 46, title, 16, MUTED, weight=600)
+    b += qball(170, yy, 1, lab='q₁', lab_dy=-30 if False else 42) + qball(430, yy, s2, lab='q₂', lab_dy=42)
+    if s2 > 0:
+        b += arrow(148, yy, 70, yy, POS, 3) + arrow(452, yy, 530, yy, POS, 3) + T(84, yy - 14, 'F', 18, POS, weight=700) + T(518, yy - 14, 'F', 18, POS, weight=700)
+    else:
+        b += arrow(192, yy, 270, yy, OK, 3) + arrow(408, yy, 330, yy, OK, 3) + T(256, yy - 14, 'F', 18, OK, weight=700) + T(344, yy - 14, 'F', 18, OK, weight=700)
+    b += dim(170, 430, yy + 64, 'r')
+F['cpair'] = svg((600, 330), b)
+
+# กราฟ F–r กำลังสองผกผัน
+b = ''
+ox, oy, W, H = 70, 250, 490, 210
+b += f'<path d="M{ox} {oy-H-10}V{oy}H{ox+W+10}" stroke="{INK}" stroke-width="2" fill="none"/>'
+pts = []
+for i in range(0, 301):
+    r = 0.55 + 3.0 * i / 300
+    Fv = 1 / r ** 2
+    pts.append((ox + (r / 3.6) * W, oy - min(Fv, 3.3) / 3.3 * H))
+b += '<path d="M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + f'" stroke="{NEG}" stroke-width="3" fill="none"/>'
+for n, lab in [(1, 'F'), (2, 'F/4'), (3, 'F/9')]:
+    x, y = ox + (n / 3.6) * W, oy - (1 / n ** 2) / 3.3 * H
+    b += f'<path d="M{x:.1f} {oy}V{y:.1f}H{ox}" stroke="{MUTED}" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>'
+    b += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="{SUN}" stroke="{INK}" stroke-width="1.6"/>'
+    b += T(x + 12, y - 10, lab, 17, INK, 'start', 700) + T(x, oy + 24, ['r', '2r', '3r'][n - 1], 16, INK, weight=600)
+b += T(ox - 10, oy - H - 18, 'F', 18, INK, 'end', 700) + T(ox + W + 8, oy + 24, 'r', 18, INK, weight=700)
+F['invsq'] = svg((600, 290), b)
+
+# ตัวอย่างแนวเส้นตรง: A(+2) — B(+1) — C(−4) ห่าง 0.30 m
+b = ''
+xa, xb, xc, y = 90, 300, 510, 110
+b += f'<path d="M40 {y}H560" stroke="{METAL}" stroke-width="1.4" stroke-dasharray="5 5"/>'
+b += qball(xa, y, 1, lab='A +2 μC') + qball(xb, y, 1, lab='B +1 μC') + qball(xc, y, -1, lab='C −4 μC')
+b += arrow(xb + 24, y - 30, xb + 24 + 60, y - 30, POS, 3) + T(xb + 60, y - 42, fs_('F','AB')+' = 0.2 N', 15, POS, weight=600)
+b += arrow(xb + 24, y - 58, xb + 24 + 120, y - 58, OK, 3) + T(xb + 90, y - 70, fs_('F','CB')+' = 0.4 N', 15, OK, weight=600)
+b += dim(xa, xb, y + 70, '0.30 m') + dim(xb, xc, y + 70, '0.30 m')
+b += T(300, 222, 'แรงลัพธ์บน B = 0.2 + 0.4 = 0.6 N ทิศไปทาง C', 17, INK, weight=700)
+F['line3'] = svg((600, 236), b)
+
+# ตัวอย่างตั้งฉาก: q0 ที่ O, A(+3 μC) อยู่บน 0.30 m, B(+4 μC) อยู่ซ้าย 0.30 m
+b = ''
+ox, oy, L = 300, 185, 150          # 0.30 m = 150 px
+b += f'<path d="M{ox-L} {oy}H{ox}M{ox} {oy-L}V{oy}" stroke="{METAL}" stroke-width="1.4" stroke-dasharray="5 5"/>'
+b += qball(ox, oy - L + 10, 1, 18) + T(ox + 26, oy - L + 16, 'A +3 μC', 15, INK, 'start', 600)
+b += qball(ox - L, oy, 1, 18) + T(ox - L, oy + 40, 'B +4 μC', 15, INK, weight=600)
+b += qball(ox, oy, 1, 14) + T(ox + 18, oy - 16, 'q₀ +1 μC', 14, INK, 'start', 600)
+s1 = 360   # px ต่อ 1 N
+fb, fa = 0.4 * s1, 0.3 * s1
+b += arrow(ox, oy, ox + fb, oy, POS, 3) + T(ox + fb + 6, oy - 8, fs_('F','B')+' = 0.4 N', 15, POS, 'start', 600)
+b += arrow(ox, oy, ox, oy + fa, NEG, 3) + T(ox - 10, oy + fa / 2 + 30, fs_('F','A')+' = 0.3 N', 15, NEG, 'end', 600)
+b += f'<path d="M{ox+fb} {oy}V{oy+fa}H{ox}" stroke="{MUTED}" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>'
+b += arrow(ox, oy, ox + fb, oy + fa, SUN, 3.4) + T(ox + fb + 6, oy + fa + 6, 'F = 0.5 N', 15, '#B07A00', 'start', 700)
+ang = math.degrees(math.atan2(fa, fb))
+b += arc(ox, oy, 0, ang, 46, INK) + T(ox + 58 * math.cos(math.radians(ang / 2)) + 4, oy + 58 * math.sin(math.radians(ang / 2)) + 6, '37°', 14, INK, weight=700)
+b += dim(ox - L, ox, oy + fa + 40, '0.30 m')
+F['right3'] = svg((600, 370), b)
+
+# เครื่องชั่งการบิดของคูลอมบ์ (ภาพด้านข้าง)
+b = ''
+cx = 300
+b += f'<rect x="{cx-150}" y="150" width="300" height="150" rx="10" fill="#F3F7FA" fill-opacity=".6" stroke="{METAL}" stroke-width="2"/>'
+b += f'<path d="M{cx-150} 152h300" stroke="{INK}" stroke-width="3"/>'
+b += f'<rect x="{cx-14}" y="40" width="28" height="112" fill="#F3F7FA" stroke="{METAL}" stroke-width="2"/>'
+b += f'<rect x="{cx-30}" y="22" width="60" height="20" rx="4" fill="#E3D8C2" stroke="{INK}" stroke-width="2"/>'
+b += f'<path d="M{cx} 42V228" stroke="{MUTED}" stroke-width="1.4"/>'
+b += f'<path d="M{cx-110} 228H{cx+100}" stroke="{INK}" stroke-width="3"/><circle cx="{cx-110}" cy="228" r="12" fill="#fff" stroke="{POS}" stroke-width="2.4"/>' + plus(cx - 110, 228, 5)
+b += f'<rect x="{cx+94}" y="220" width="14" height="16" fill="{MUTED}"/>'
+b += f'<path d="M{cx-76} 152V214" stroke="{INK}" stroke-width="2.4"/><circle cx="{cx-76}" cy="226" r="12" fill="#fff" stroke="{POS}" stroke-width="2.4"/>' + plus(cx - 76, 226, 5)
+b += arrow(cx - 98, 238, cx - 120, 250, OK, 2, 7)
+b += f'<path d="M{cx-150} 262h300" stroke="{SUN}" stroke-width="5" stroke-opacity=".6"/>'
+for i in range(0, 13):
+    b += f'<path d="M{cx-150+i*25} 256v12" stroke="#B07A00" stroke-width="1.2"/>'
+labs = [(cx + 36, 37, 'หัวบิด (หมุนตั้งมุม)'), (cx + 22, 100, 'ลวดเงินเส้นเล็ก'), (cx + 112, 210, 'ตุ้มถ่วง'), (cx + 156, 267, 'สเกลมุม')]
+b += T(140, 200, 'ลูกบอลคงที่', 15, INK, 'end') + f'<path d="M144 196L{cx-86} 222" stroke="{MUTED}" stroke-width="1" stroke-dasharray="3 3"/>'
+b += T(140, 292, 'ลูกบอลบนก้านหมุน', 15, INK, 'end') + f'<path d="M144 288L{cx-118} 236" stroke="{MUTED}" stroke-width="1" stroke-dasharray="3 3"/>'
+for (x, y, t) in labs:
+    b += T(x, y, t, 15, INK, 'start', 500)
+b += T(300, 330, 'แรงผลักทำให้ก้านหมุน ลวดบิดต้านจนสมดุล — มุมบิดบอกขนาดแรง', 15, MUTED)
+F['torsion'] = svg((600, 340), b)
+
+# โจทย์
+F['p1'] = svg((600, 170), qball(150, 70, 1, 24, '+4.0 μC') + qball(450, 70, -1, 24, '−3.0 μC') + dim(150, 450, 140, '0.30 m'))
+F['p2'] = svg((600, 170), qball(220, 70, 1, 24, 'q') + qball(380, 70, 1, 24, 'q') + dim(220, 380, 140, '0.10 m') + arrow(196, 70, 140, 70, POS, 3) + arrow(404, 70, 460, 70, POS, 3) + T(150, 56, '0.90 N', 15, POS, weight=600) + T(450, 56, '0.90 N', 15, POS, weight=600))
+b = T(150, 26, 'เดิม', 16, MUTED, weight=600) + qball(80, 80, 1, 20, 'q₁') + qball(220, 80, 1, 20, 'q₂') + dim(80, 220, 140, 'r') + T(150, 175, 'F = 18 N', 16, INK, weight=600)
+b += f'<path d="M290 30V180" stroke="#E3D8C2" stroke-width="1.4"/>'
+b += T(450, 26, 'ใหม่', 16, MUTED, weight=600) + qball(330, 80, 1, 20, '2q₁') + qball(570, 80, 1, 20, 'q₂') + dim(330, 570, 140, '3r') + T(450, 175, "F' = ?", 16, POS, weight=700)
+F['p3'] = svg((600, 190), b)
+b = f'<path d="M40 80H560" stroke="{METAL}" stroke-width="1.4" stroke-dasharray="5 5"/>' + qball(90, 80, 1, 22, 'A +2 μC') + qball(300, 80, 1, 22, 'B +1 μC') + qball(510, 80, -1, 22, 'C −4 μC') + dim(90, 300, 150, '0.30 m') + dim(300, 510, 150, '0.30 m')
+F['p4'] = svg((600, 176), b)
+b = f'<path d="M{150} 160H300M300 10V160" stroke="{METAL}" stroke-width="1.4" stroke-dasharray="5 5"/>' + qball(300, 20, 1, 18) + T(326, 26, 'A +3.0 μC', 15, INK, 'start', 600) + qball(150, 160, 1, 18) + T(150, 200, 'B +4.0 μC', 15, INK, weight=600) + qball(300, 160, 1, 14) + T(300, 196, 'O : q₀ = +1.0 μC', 15, INK, weight=600)
+b += dim(150, 300, 230, '0.30 m') + f'<path d="M420 20v140M412 20h16M412 160h16" stroke="{MUTED}" stroke-width="1.6"/>' + T(430, 96, '0.30 m', 15, INK, 'start', 600) + f'<path d="M286 160V146H300" stroke="{MUTED}" stroke-width="1.4" fill="none"/>'
+F['p5'] = svg((600, 250), b)
+b = f'<path d="M40 80H560" stroke="{METAL}" stroke-width="1.4" stroke-dasharray="5 5"/>' + qball(90, 80, 1, 20, 'q₁ = +1.0 μC') + qball(510, 80, 1, 26, 'q₂ = +4.0 μC') + dim(90, 510, 150, '0.90 m')
+b += f'<circle cx="230" cy="80" r="9" fill="none" stroke="{SUN}" stroke-width="2.4" stroke-dasharray="3 3"/>' + T(230, 50, 'P ?', 16, '#B07A00', weight=700)
+F['p6'] = svg((600, 176), b)
+
+F['lf_pair'] = svg((400, 100), qball(120, 50, 1, 18) + qball(280, 50, -1, 18) + arrow(140, 50, 190, 50, OK, 2.4) + arrow(260, 50, 210, 50, OK, 2.4), 'lf')
+F['lf_vec'] = svg((400, 110), arrow(120, 90, 260, 90, POS, 2.6) + arrow(120, 90, 120, 20, NEG, 2.6) + arrow(120, 90, 260, 20, SUN, 3) + f'<path d="M260 90V20H120" stroke="{MUTED}" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>', 'lf')
+
 json.dump(F, open('figs.json', 'w', encoding='utf8'), ensure_ascii=False)
 print(len(F), 'figs')

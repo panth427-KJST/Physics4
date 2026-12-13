@@ -1,7 +1,9 @@
 <TITLE>บทที่ 13 ไฟฟ้าสถิต — หน้าแรก</TITLE>
 <CSS>
 .sec .ss{font-size:2.1vh;}
-.card.sec{padding:1.1vh 1.4vw;}
+.card.sec{padding:.7vh 1.4vw;}
+.sec .tt{font-size:2.45vh;}
+.sec .no{font-size:3vh;}
 </CSS>
 <SLIDES>
 <section class="slide cover">
@@ -21,11 +23,12 @@
   <div class="lead">ไฟฟ้าสถิตคือเรื่องของ<b>ประจุไฟฟ้าที่อยู่นิ่ง</b> ประจุออกแรงต่อกันอย่างไร สร้างสนามและศักย์ไฟฟ้าอย่างไร และเราเก็บพลังงานไว้ในประจุได้อย่างไร</div>
   <div class="cols">
     <div class="col w55">
-      <div class="card sec now"><div class="no">13.1</div><div><div class="tt">ธรรมชาติของไฟฟ้าสถิต</div><div class="ss">ประจุไฟฟ้าและกฎการอนุรักษ์ประจุ · การเหนี่ยวนำไฟฟ้าสถิต · แรงระหว่างประจุ</div></div></div>
-      <div class="card sec"><div class="no">13.2</div><div><div class="tt">สนามไฟฟ้า</div><div class="ss">สนามไฟฟ้าของจุดประจุ · เส้นสนามไฟฟ้า · แรงต่ออนุภาคที่มีประจุในสนาม</div></div></div>
-      <div class="card sec"><div class="no">13.3</div><div><div class="tt">ศักย์ไฟฟ้าและความต่างศักย์</div><div class="ss">พลังงานศักย์ไฟฟ้า · ศักย์ไฟฟ้า · ความต่างศักย์ระหว่างสองตำแหน่ง</div></div></div>
-      <div class="card sec"><div class="no">13.4</div><div><div class="tt">ตัวเก็บประจุ</div><div class="ss">ความจุ · พลังงานสะสม · การต่อตัวเก็บประจุ</div></div></div>
-      <div class="card sec"><div class="no">13.5</div><div><div class="tt">การนำความรู้ไปใช้ประโยชน์</div><div class="ss">เครื่องถ่ายเอกสาร · เครื่องกรองฝุ่น · สายล่อฟ้า</div></div></div>
+      <div class="card sec now"><div class="no">13.1</div><div><div class="tt">ธรรมชาติของไฟฟ้าสถิต</div><div class="ss">ประจุไฟฟ้าและกฎการอนุรักษ์ประจุ · การเหนี่ยวนำไฟฟ้าสถิต</div></div></div>
+      <div class="card sec now"><div class="no">13.2</div><div><div class="tt">กฎของคูลอมบ์</div><div class="ss">แรงระหว่างจุดประจุ · แรงลัพธ์จากหลายประจุ</div></div></div>
+      <div class="card sec"><div class="no">13.3</div><div><div class="tt">สนามไฟฟ้า</div><div class="ss">สนามไฟฟ้าของจุดประจุ · เส้นสนามไฟฟ้า · แรงต่ออนุภาคในสนาม</div></div></div>
+      <div class="card sec"><div class="no">13.4</div><div><div class="tt">ศักย์ไฟฟ้าและความต่างศักย์</div><div class="ss">พลังงานศักย์ไฟฟ้า · ศักย์ไฟฟ้า · ความต่างศักย์</div></div></div>
+      <div class="card sec"><div class="no">13.5</div><div><div class="tt">ตัวเก็บประจุ</div><div class="ss">ความจุ · พลังงานสะสม · การต่อตัวเก็บประจุ</div></div></div>
+      <div class="card sec"><div class="no">13.6</div><div><div class="tt">การนำความรู้ไปใช้ประโยชน์</div><div class="ss">เครื่องถ่ายเอกสาร · เครื่องกรองฝุ่น · สายล่อฟ้า</div></div></div>
     </div>
     <div class="col">
       <div class="card key"><h4>🎯 เมื่อเรียนจบบทนี้ นักเรียนจะ</h4>

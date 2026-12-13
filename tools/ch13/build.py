@@ -14,11 +14,12 @@ CHAPTER = [
     {'name': 'หน้าแรก', 'parts': ['t0_home']},
     {'name': '13.1.1 ประจุไฟฟ้าและกฎการอนุรักษ์ประจุ', 'parts': ['t1a_concept', 't1a_model']},
     {'name': '13.1.2 การเหนี่ยวนำไฟฟ้าสถิต', 'parts': ['t1b_concept', 't1b_model', 't1b_problems']},
+    {'name': '13.2 กฎของคูลอมบ์', 'parts': ['t2_concept', 't2_model', 't2_calc']},
 ]
 PLABEL = {'t0_home': 'หน้าแรก', 't1a_concept': 'เนื้อหา', 't1a_model': 'แบบจำลอง',
-          't1b_concept': 'เนื้อหา', 't1b_model': 'แบบจำลอง', 't1b_problems': 'โจทย์แนวคิด'}
+          't1b_concept': 'เนื้อหา', 't1b_model': 'แบบจำลอง', 't1b_problems': 'โจทย์แนวคิด', 't2_concept': 'เนื้อหา', 't2_model': 'แบบจำลอง', 't2_calc': 'โจทย์คำนวณ'}
 KIND = {'t0_home': 'home', 't1a_concept': 'base', 't1a_model': 'model',
-        't1b_concept': 'base', 't1b_model': 'model', 't1b_problems': 'problems'}
+        't1b_concept': 'base', 't1b_model': 'model', 't1b_problems': 'problems', 't2_concept': 'base', 't2_model': 'model', 't2_calc': 'problems'}
 OUT = 'CH13-Electrostatics.html'
 
 NAV = '<div id="nav"><button onclick="go(-1)">◀ ก่อนหน้า</button><span id="pageTag">1 / 1</span><button onclick="go(1)">ถัดไป ▶</button><button id="fsBtn" onclick="toggleFS()">⛶ เต็มจอ</button></div>'
