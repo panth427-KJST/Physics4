@@ -60,7 +60,7 @@ FONTS = ff('Sarabun', 400) + ff('Sarabun', 600) + ff('Kanit', 500) + ff('Kanit',
 
 def problem(no, lv, text, fig, lines):
     name, bg, fg = LV[lv]
-    figh = f'<div class="fig">{fig}</div>' if fig else ''
+    figh = f'<div class="figw">{fig}</div>' if fig else ''
     return (f'<div class="q"><div class="qh"><span class="no">{no}.</span><span class="lv" style="background:{bg};color:{fg}">{name}</span>'
             f'<div class="qt">{text}</div>{figh}</div><div class="lines">' + '<i></i>' * 30 + '</div></div>')
 
@@ -96,8 +96,8 @@ body{font-family:'Sarabun';color:#123A63;font-size:11.5pt;line-height:1.55;}
 .no{font-family:'Prompt';font-weight:700;font-size:13pt;color:#1E6091;}
 .lv{font-family:'Kanit';font-weight:600;font-size:9.5pt;border-radius:10pt;padding:.3mm 2mm;text-align:center;margin-top:.8mm;white-space:nowrap;}
 .qt{font-size:11.5pt;}
-.fig{width:86mm;background:#FBF7EE;border:1px solid #E3D8C2;border-radius:3mm;padding:2mm;}
-.fig svg{width:100%%;height:auto;display:block;}
+.figw{width:86mm;}
+.figw svg{width:100%%;height:auto;display:block;}
 .lines{flex:1;min-height:30mm;border:1px solid #C9D7E3;border-radius:3mm;padding:0 4mm;overflow:hidden;}.lines i{display:block;height:8.45mm;border-bottom:.7pt solid rgba(91,124,156,.5);}
 .foot{position:absolute;bottom:7mm;left:0;right:0;text-align:center;font-family:'Kanit';font-size:9pt;color:#5B6B7C;}
 </style></head><body>%s</body></html>''' % (FONTS, body)
